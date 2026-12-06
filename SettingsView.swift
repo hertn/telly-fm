@@ -191,6 +191,39 @@ final class SettingsTabs: NSTabViewController {
 
 enum SettingsWindow {
     private static var window: NSWindow?
+    private static var model: SettingsModel?
+
+    /// While Settings is open Telly FM is a normal app: a Dock icon and its own menu bar (Telly FM, Edit, Window),
+    /// so ⌘C/⌘V/⌘A work in its text fields and ⌘Q/⌘W/⌘H do what people expect. A menu-bar-only app never gets the
+    /// menu bar. Back to menu-bar-only when the window closes.
+    private static func becomeRegular() {
+        if NSApp.mainMenu == nil {
+            let bar = NSMenu()
+            func sub(_ title: String, _ items: [NSMenuItem]) { let i = NSMenuItem(), m = NSMenu(title: title); items.forEach(m.addItem); i.submenu = m; bar.addItem(i) }
+            func item(_ t: String, _ a: Selector, _ k: String, _ target: AnyObject? = nil, _ mods: NSEvent.ModifierFlags = .command) -> NSMenuItem {
+                let i = NSMenuItem(title: t, action: a, keyEquivalent: k); i.target = target; i.keyEquivalentModifierMask = mods; return i
+            }
+            let menu = MenuActions.shared
+            sub("Telly FM", [item("About Telly FM", #selector(MenuActions.about), "", menu), .separator(),
+                             item("Settings…", #selector(MenuActions.settings), ",", menu), .separator(),
+                             item("Hide Telly FM", #selector(NSApplication.hide(_:)), "h"),
+                             item("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", nil, [.command, .option]),
+                             item("Show All", #selector(NSApplication.unhideAllApplications(_:)), ""), .separator(),
+                             item("Quit Telly FM", #selector(NSApplication.terminate(_:)), "q")])
+            sub("Edit", [item("Undo", Selector(("undo:")), "z"), item("Redo", Selector(("redo:")), "z", nil, [.command, .shift]), .separator(),
+                         item("Cut", #selector(NSText.cut(_:)), "x"), item("Copy", #selector(NSText.copy(_:)), "c"),
+                         item("Paste", #selector(NSText.paste(_:)), "v"), item("Select All", #selector(NSText.selectAll(_:)), "a")])
+            sub("Window", [item("Close", #selector(NSWindow.performClose(_:)), "w")])
+            NSApp.mainMenu = bar
+        }
+        NSApp.setActivationPolicy(.regular)
+    }
+
+    private final class MenuActions: NSObject {
+        static let shared = MenuActions()
+        @objc func about() { if let m = SettingsWindow.model { SettingsWindow.show(m, pane: 3) } }
+        @objc func settings() { if let m = SettingsWindow.model { SettingsWindow.show(m) } }
+    }
 
     /// `pane`: open on this pane (3 = About), otherwise on the last one used
     static func show(_ model: SettingsModel, pane open: Int? = nil) {
@@ -223,7 +256,12 @@ enum SettingsWindow {
             w.setContentSize(settingsSize)             // the same size for every pane
             w.center()
             window = w
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { _ in
+                NSApp.setActivationPolicy(.accessory)
+            }
         }
+        self.model = model
+        becomeRegular()
         if let i = open, let tabs = window?.contentViewController as? NSTabViewController { tabs.selectedTabViewItemIndex = i }
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)

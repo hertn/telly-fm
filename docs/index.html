@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Telly FM: your Apple Music playlists as live TV channels</title>
-<meta name="description" content="Telly FM is a free Mac menu bar app that turns every Apple Music playlist into a live TV channel. Add one M3U link to any IPTV app on your TV and flip between your playlists like radio stations. Open source, no ads.">
+<title>Telly FM: turn Apple Music playlists into TV radio stations</title>
+<meta name="description" content="Telly FM is a free Mac menu bar app that turns your Apple Music playlists into live TV radio channels. Plays local song files (MP3, AAC, Apple Lossless), not Apple Music subscription songs. Add one M3U link to any IPTV app on your TV and flip between your playlists like radio stations. Open source, no ads.">
 <link rel="canonical" href="https://hertn.github.io/telly-fm/">
 <meta name="theme-color" content="#16110e">
 <link rel="icon" type="image/png" href="icon.png">
@@ -12,8 +12,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Telly FM">
-<meta property="og:title" content="Telly FM: your Apple Music playlists as live TV channels">
-<meta property="og:description" content="Every Apple Music playlist becomes a live TV channel with covers, logos and a TV guide. Free Mac app for any IPTV player.">
+<meta property="og:title" content="Telly FM: turn Apple Music playlists into TV radio stations">
+<meta property="og:description" content="Your Apple Music playlists of local song files become live TV radio channels with covers, logos and a TV guide. Free Mac app for any IPTV player.">
 <meta property="og:url" content="https://hertn.github.io/telly-fm/">
 <meta property="og:image" content="https://hertn.github.io/telly-fm/screenshots/stack.jpg">
 <meta property="og:image:alt" content="A Telly FM channel on the TV: the album cover, the song playing and what is up next">
@@ -68,6 +68,8 @@ h1 span{color:var(--accent-2)}
 .btn:active{transform:scale(.97);opacity:.8}
 .btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+.only{max-width:600px;margin:0 auto 22px;padding:12px 18px;border:1px solid var(--accent);border-radius:14px;background:rgba(232,117,42,.1);font-size:1rem;color:var(--text)}
+.only strong{color:var(--accent-2)}
 .note{color:var(--text-3);font-size:.9rem;margin-top:14px}
 figure{margin:0}
 .shot img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
@@ -150,8 +152,9 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
   <header class="hero wrap">
     <img class="icon" src="icon.png" width="96" height="96" alt="Telly FM icon">
     <h1>Telly <span>FM</span></h1>
-    <p class="tag">Your Apple Music playlists, live on your TV like radio stations.</p>
-    <p class="lede">A free <strong>Mac menu bar app</strong> that turns every Apple Music playlist into a TV channel. Add one link to any IPTV app on your TV and flip between your 80s, your Rock and your Christmas playlists. Each channel is always on air: tune in and it&#39;s mid-song, with the cover, the song and what&#39;s up next on screen.</p>
+    <p class="tag">Turn your Apple Music playlists into radio stations on your TV.</p>
+    <p class="only"><strong>Local files only.</strong> Plays the song files on your Mac (MP3, AAC, Apple Lossless). Apple Music subscription songs can&#39;t play: Apple only lets its own apps play them.</p>
+    <p class="lede">A free <strong>Mac menu bar app</strong>: every playlist in the Music app becomes a TV channel. Add one link to any IPTV app on your TV and flip between your 80s, your Rock and your Christmas playlists. Each channel is always on air: tune in and it&#39;s mid-song, with the cover, the song and what&#39;s up next on screen.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/hertn/telly-fm/releases/latest" target="_blank" rel="noopener">Download for Mac</a>
       <a class="btn" href="https://github.com/hertn/telly-fm" target="_blank" rel="noopener">View on GitHub</a>
@@ -164,7 +167,7 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
       <button type="button" class="gal-btn gal-on gal-prev" id="galPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="gal-btn gal-on gal-next" id="galNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="gal-cap" id="galCap">Cover Stack: the cover, the song, a progress bar and what&#39;s up next  ·  1 of 6</p>
+    <p class="gal-cap" id="galCap">Cover Stack: the cover, the song, a progress bar and what&#39;s up next  ·  1 of 7</p>
     <div class="gal-strip">
         <button type="button" data-src="screenshots/stack.jpg" data-cap="Cover Stack: the cover, the song, a progress bar and what&#39;s up next" aria-label="Show: Cover Stack: the cover, the song, a progress bar and what&#39;s up next" aria-current="true"><img src="screenshots/stack.jpg" alt="Cover Stack look on the TV: 80s Radio tag; now playing Neon Skyline by The Midnight Arcade with a progress bar and up next; the pink album cover on the right with the next cover peeking out behind it" loading="lazy"></button>
         <button type="button" data-src="screenshots/centered.jpg" data-cap="Centered: the cover in the middle of the screen" aria-label="Show: Centered: the cover in the middle of the screen"><img src="screenshots/centered.jpg" alt="Centered look: Chill Radio, the teal album cover in the middle with Paper Boats by Mira Vale, a progress bar and the up next line under it" loading="lazy"></button>
@@ -172,6 +175,7 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
         <button type="button" data-src="screenshots/video.jpg" data-cap="Your Video: any video loops behind the songs, here a fireplace for Christmas" aria-label="Show: Your Video: any video loops behind the songs, here a fireplace for Christmas"><img src="screenshots/video.jpg" alt="Your Video look: a crackling fireplace fills the screen with Christmas Radio top left and a now playing strip along the bottom" loading="lazy"></button>
         <button type="button" data-src="screenshots/settings-look.jpg" data-cap="Settings: pick the look and watch a sketch of the TV follow along" aria-label="Show: Settings: pick the look and watch a sketch of the TV follow along"><img src="screenshots/settings-look.jpg" alt="Settings, Look tab: layout cards, switches for channel name, progress bar and up next, background choice and a sketch of the TV screen" loading="lazy"></button>
         <button type="button" data-src="screenshots/settings-channels.jpg" data-cap="Settings: channel order, folders, logos and a look per channel" aria-label="Show: Settings: channel order, folders, logos and a look per channel"><img src="screenshots/settings-channels.jpg" alt="Settings, Channels tab: channels grouped in folders with numbers, coloured icons and grab handles, and the selected channel&#39;s look and logo" loading="lazy"></button>
+        <button type="button" data-src="screenshots/settings-logos.jpg" data-cap="Pick a channel logo from 1,500 icons, change its colour, or use your own picture" aria-label="Show: Pick a channel logo from 1,500 icons, change its colour, or use your own picture"><img src="screenshots/settings-logos.jpg" alt="Settings, Channels tab with the logo picker open: a search field for 1,500 icons, a grid of suggested icons, Automatic and Choose Image buttons" loading="lazy"></button>
     </div>
     <dialog class="gal-lb" id="galLb" aria-label="Screenshot, full size">
       <div class="gal-lb-in">

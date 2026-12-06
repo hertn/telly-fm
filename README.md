@@ -2,7 +2,7 @@
 
 <h1 align="center">Telly FM</h1>
 
-<p align="center"><b>Your Apple Music playlists, live on your TV like radio stations.</b></p>
+<p align="center"><b>Turn your Apple Music playlists into radio stations on your TV.</b><br>Local song files only: Apple Music subscription songs can't play.</p>
 
 <p align="center">
   <a href="https://github.com/hertn/telly-fm/releases/latest"><img src="https://img.shields.io/github/v/release/hertn/telly-fm?style=flat&amp;labelColor=15181e" alt="Latest release"></a>
@@ -11,7 +11,9 @@
   <a href="https://ko-fi.com/hertn"><img src="https://img.shields.io/badge/support-%E2%9D%A4%20Ko--fi-ff5e5b?style=flat&amp;labelColor=15181e&amp;logo=kofi&amp;logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
-Telly FM sits in your Mac's menu bar and turns every playlist in Apple Music into a TV channel. Add one link to any IPTV player on your TV (LiteTV, VLC, TiviMate, …) and flip between your 80s, your Rock and your Christmas playlists like radio stations. Each channel is always "on air": tune in and it's mid-song, wherever the clock says the station is. The TV shows the album cover, the song and what's up next.
+Telly FM sits in your Mac's menu bar and turns every playlist in the Music app into a TV channel. Add one link to any IPTV player on your TV (LiteTV, VLC, TiviMate, …) and flip between your 80s, your Rock and your Christmas playlists like radio stations. Each channel is always "on air": tune in and it's mid-song, wherever the clock says the station is. The TV shows the album cover, the song and what's up next.
+
+> **Local song files only.** Telly FM plays songs that are files on your Mac: MP3, AAC and Apple Lossless, imported CDs and iTunes Store purchases. Apple Music subscription songs can't play, because Apple only lets its own apps play them.
 
 <p align="center"><img src="docs/screenshots/stack.jpg" alt="Cover Stack look on the TV: 80s Radio tag top left; now playing Neon Skyline by The Midnight Arcade with a progress bar and up next Cassette Hearts on the left; the pink album cover standing on the right with the next cover peeking out behind it" width="820"></p>
 
@@ -31,8 +33,8 @@ Telly FM sits in your Mac's menu bar and turns every playlist in Apple Music int
     </td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/settings-look.jpg" alt="Settings, Look tab: layout cards for Cover Stack, Centered and Side by Side, switches for channel name, progress bar and up next, background colour choice, and a sketch of the TV screen"></td>
-    <td><img src="docs/screenshots/settings-channels.jpg" alt="Settings, Channels tab: channels grouped in folders (Dance, Decades, Eesti) with numbers, coloured icons and grab handles; the Dance channel's look, its logo with Change and colour buttons, and Show this channel"></td>
+    <td><img src="docs/screenshots/settings-look.jpg" alt="Settings, Look tab on the Mac desktop: layout cards for Cover Stack, Centered and Side by Side, switches for channel name, progress bar and up next, background colour choice, and a sketch of the TV screen"></td>
+    <td><img src="docs/screenshots/settings-logos.jpg" alt="Settings, Channels tab on the Mac desktop: channels grouped in folders with numbers, coloured icons and grab handles, and the logo picker open with a search field for 1,500 icons, a grid of suggested icons, Automatic and Choose Image"></td>
   </tr>
   <tr>
     <td align="center">Settings: the look</td>
