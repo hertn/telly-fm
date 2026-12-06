@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDisplayName</key>
+	<string>Telly FM</string>
 	<key>CFBundleExecutable</key>
 	<string>TellyFM</string>
 	<key>CFBundleIconFile</key>
@@ -10,31 +12,31 @@
 	<string>com.hertn.tellyfm</string>
 	<key>CFBundleName</key>
 	<string>Telly FM</string>
-	<key>CFBundleDisplayName</key>
-	<string>Telly FM</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.1</string>
+	<string>1.0.2</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>12.0</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Telly FM turns your playlists into radio channels for your TV.</string>
-	<key>NSRemovableVolumesUsageDescription</key>
-	<string>Telly FM plays the songs in your playlists, and some of them are stored on this drive.</string>
-	<key>NSNetworkVolumesUsageDescription</key>
-	<string>Telly FM plays the songs in your playlists, and some of them are stored on this network drive.</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>Telly FM serves your radio channels to TVs on your network.</string>
 	<key>NSBonjourServices</key>
-	<array><string>_http._tcp</string></array>
+	<array>
+		<string>_http._tcp</string>
+	</array>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 hertn. MIT License.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Telly FM serves your radio channels to TVs on your network.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Telly FM plays the songs in your playlists, and some of them are stored on this network drive.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Telly FM plays the songs in your playlists, and some of them are stored on this drive.</string>
 </dict>
 </plist>

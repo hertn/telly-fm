@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-06)
+
+- Smoother backgrounds: the cover-coloured gradient no longer shows colour bands or steps on dark, tinted covers.
+
 ## 1.0.1 (2026-12-06)
 
 - While Settings is open, Telly FM is a normal app: its own menu bar (Telly FM, Edit, Window) and a Dock icon. Copy, paste and select all now work in the logo search and port fields, and ⌘W, ⌘Q and ⌘H work. It goes back to the menu bar only when Settings closes.
