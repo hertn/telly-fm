@@ -195,13 +195,19 @@ func backdrop(_ t: (top: CGColor, bottom: CGColor, accent: CGColor)) -> CGImage 
     let c = bitmap(videoW, videoH)
     c.drawLinearGradient(CGGradient(colorsSpace: sRGB, colors: [t.top, t.bottom] as CFArray, locations: [0, 1])!,
                          start: CGPoint(x: 0, y: videoH), end: CGPoint(x: Double(videoW) * 0.36, y: 0), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-    // fine grain (about ±2 of 255): a dark 8-bit gradient through H.264 shows bands; static noise breaks them up
+    // fine grain (about ±2 of 255): a dark 8-bit gradient through H.264 shows bands; static noise breaks them up.
+    // Own grain per channel: the same grain on R, G and B only dithers brightness, so colour (U/V) still stepped
+    // (pink to grey staircase on dark tinted backgrounds, seen 2026-12-06)
     let p = c.data!.bindMemory(to: UInt8.self, capacity: videoW * videoH * 4)
     var seed: UInt32 = 0x9E3779B9
     for i in 0..<(videoW * videoH) {
         seed = seed &* 1664525 &+ 1013904223
-        let d = Int((seed >> 24) & 3) + Int((seed >> 16) & 3) - 3  // triangular -3...3, mostly -1...1
-        for ch in 0..<3 { let v = Int(p[i * 4 + ch]) + d; p[i * 4 + ch] = UInt8(max(0, min(255, v))) }
+        let r = seed >> 8  // LCG low bits repeat quickly: use the top 24
+        for ch in 0..<3 {
+            let b = r >> UInt32(ch * 8)
+            let d = Int(b & 3) + Int((b >> 2) & 3) - 3  // triangular -3...3, mostly -1...1
+            let v = Int(p[i * 4 + ch]) + d; p[i * 4 + ch] = UInt8(max(0, min(255, v)))
+        }
     }
     return c.makeImage()!
 }
