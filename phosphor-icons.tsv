@@ -1,0 +1,1530 @@
+acorn	eb9a	*new* savings nut vegetable veggies food groceries market
+activity	e000	
+address-book	e6f8	contacts directory roledex
+address-book-tabs	ee4e	*new* contacts directory roledex
+air-traffic-control	ecd8	airport travel transportation buildings
+airplane	e002	vehicles airports flights flying planes transit transportation traveling
+airplane-in-flight	e4fe	vehicles airports flights flying planes transit transportation traveling arrival
+airplane-landing	e502	vehicles airports flights flying planes transit transportation traveling arrival
+airplane-takeoff	e504	vehicles airports flights flying planes transit transportation traveling departure
+airplane-taxiing	e500	*new* vehicles airports flights flying planes transit transportation traveling arrival
+airplane-tilt	e5d6	vehicles airports flights flying planes transit transportation traveling departure
+airplay	e004	apple screencasting television tv
+alarm	e006	times timer clock schedule events watch
+alien	e8a6	ufo space flying saucer extra terrestrial sci-fi
+align-bottom	e506	alignment arrangement layout flush bottom
+align-bottom-simple	eb0c	alignment arrangement layout flush bottom
+align-center-horizontal	e50a	alignment arrangement layout centered middle
+align-center-horizontal-simple	eb0e	alignment arrangement layout centered middle
+align-center-vertical	e50c	alignment arrangement layout centered middle
+align-center-vertical-simple	eb10	alignment arrangement layout centered middle
+align-left	e50e	alignment arrangement layout flush left
+align-left-simple	eaee	alignment arrangement layout flush left
+align-right	e510	alignment arrangement layout flush right
+align-right-simple	eb12	alignment arrangement layout flush right
+align-top	e512	alignment arrangement layout flush top
+align-top-simple	eb14	alignment arrangement layout flush top
+amazon-logo	e96c	ecommerce shopping logos
+ambulance	e572	*new* first-aid emt medical medicine injury safety emergency doctor vehicles
+anchor	e514	nautical boats ships hope safety insurance
+anchor-simple	e5d8	nautical boats ships hope safety insurance
+android-logo	e008	logos google mobile phone cellular cellphone
+angle	e7bc	*new* geometry trigonometry degrees radians measurement protractor compass arc
+angular-logo	eb80	framework javascript google web
+aperture	e00a	photography cameras pictures lens
+app-store-logo	e974	macintosh imac iphone ipad macos ios
+app-window	e5da	windows software programs applications
+apple-logo	e516	macintosh imac iphone ipad macos ios
+apple-podcasts-logo	eb96	macintosh imac iphone ipad macos ios
+approximate-equals	edaa	*new* ≈ is approximately equal to congruent equality equivalent equivalence comparison mathematics arithmetic calculator
+archive	e00c	saved saving archived archiving archival downloaded downloading
+archive-box	e00e	
+archive-tray	e010	
+armchair	e012	seat furniture
+arrow-arc-left	e014	directional pointer pointing arrowhead
+arrow-arc-right	e016	directional pointer pointing arrowhead
+arrow-bend-double-up-left	e03a	directional pointer pointing arrowhead reply-all
+arrow-bend-double-up-right	e03c	directional pointer pointing arrowhead
+arrow-bend-down-left	e018	directional pointer pointing arrowhead
+arrow-bend-down-right	e01a	directional pointer pointing arrowhead
+arrow-bend-left-down	e01c	directional pointer pointing arrowhead
+arrow-bend-left-up	e01e	directional pointer pointing arrowhead
+arrow-bend-right-down	e020	directional pointer pointing arrowhead
+arrow-bend-right-up	e022	directional pointer pointing arrowhead
+arrow-bend-up-left	e024	directional pointer pointing arrowhead reply re
+arrow-bend-up-right	e026	directional pointer pointing arrowhead forward fwd
+arrow-circle-down	e028	directional pointer pointing arrowhead
+arrow-circle-down-left	e02a	directional pointer pointing arrowhead
+arrow-circle-down-right	e02c	directional pointer pointing arrowhead
+arrow-circle-left	e05a	directional pointer pointing arrowhead
+arrow-circle-right	e02e	directional pointer pointing arrowhead
+arrow-circle-up	e030	directional pointer pointing arrowhead
+arrow-circle-up-left	e032	directional pointer pointing arrowhead
+arrow-circle-up-right	e034	directional pointer pointing arrowhead
+arrow-clockwise	e036	*updated* directional pointer pointing arrowhead redo refreshing rotate spin flip
+arrow-counter-clockwise	e038	*updated* directional pointer pointing arrowhead undo refreshing rotate spin flip
+arrow-down	e03e	directional pointer pointing arrowhead
+arrow-down-left	e040	directional pointer pointing arrowhead
+arrow-down-right	e042	directional pointer pointing arrowhead
+arrow-elbow-down-left	e044	directional pointer pointing arrowhead
+arrow-elbow-down-right	e046	directional pointer pointing arrowhead
+arrow-elbow-left	e048	directional pointer pointing arrowhead
+arrow-elbow-left-down	e04a	directional pointer pointing arrowhead
+arrow-elbow-left-up	e04c	directional pointer pointing arrowhead
+arrow-elbow-right	e04e	directional pointer pointing arrowhead
+arrow-elbow-right-down	e050	directional pointer pointing arrowhead
+arrow-elbow-right-up	e052	directional pointer pointing arrowhead
+arrow-elbow-up-left	e054	directional pointer pointing arrowhead
+arrow-elbow-up-right	e056	directional pointer pointing arrowhead
+arrow-fat-down	e518	directional pointer pointing arrowhead outlined
+arrow-fat-left	e51a	directional pointer pointing arrowhead outlined
+arrow-fat-line-down	e51c	directional pointer pointing arrowhead outlined
+arrow-fat-line-left	e51e	directional pointer pointing arrowhead outlined
+arrow-fat-line-right	e520	directional pointer pointing arrowhead outlined
+arrow-fat-line-up	e522	directional pointer pointing arrowhead caps lock outlined
+arrow-fat-lines-down	e524	directional pointer pointing arrowhead outlined
+arrow-fat-lines-left	e526	directional pointer pointing arrowhead outlined
+arrow-fat-lines-right	e528	directional pointer pointing arrowhead outlined
+arrow-fat-lines-up	e52a	directional pointer pointing arrowhead outlined
+arrow-fat-right	e52c	directional pointer pointing arrowhead outlined
+arrow-fat-up	e52e	directional pointer pointing arrowhead shift outlined
+arrow-left	e058	directional pointer pointing arrowhead
+arrow-line-down	e05c	directional pointer pointing arrowhead bottom
+arrow-line-down-left	e05e	directional pointer pointing arrowhead
+arrow-line-down-right	e060	directional pointer pointing arrowhead
+arrow-line-left	e062	directional pointer pointing arrowhead
+arrow-line-right	e064	directional pointer pointing arrowhead
+arrow-line-up	e066	directional pointer pointing arrowhead top
+arrow-line-up-left	e068	directional pointer pointing arrowhead
+arrow-line-up-right	e06a	directional pointer pointing arrowhead
+arrow-right	e06c	directional pointer pointing arrowhead
+arrow-square-down	e06e	directional pointer pointing arrowhead
+arrow-square-down-left	e070	directional pointer pointing arrowhead
+arrow-square-down-right	e072	directional pointer pointing arrowhead
+arrow-square-in	e5dc	import directional pointer pointing arrowhead
+arrow-square-left	e074	directional pointer pointing arrowhead
+arrow-square-out	e5de	export external directional pointer pointing arrowhead
+arrow-square-right	e076	directional pointer pointing arrowhead
+arrow-square-up	e078	directional pointer pointing arrowhead
+arrow-square-up-left	e07a	directional pointer pointing arrowhead
+arrow-square-up-right	e07c	directional pointer pointing arrowhead
+arrow-u-down-left	e07e	directional pointer pointing arrowhead undo return u-turns
+arrow-u-down-right	e080	directional pointer pointing arrowhead redo u-turns
+arrow-u-left-down	e082	directional pointer pointing arrowhead undo return u-turns
+arrow-u-left-up	e084	directional pointer pointing arrowhead redo u-turns
+arrow-u-right-down	e086	directional pointer pointing arrowhead undo return u-turns
+arrow-u-right-up	e088	directional pointer pointing arrowhead redo u-turns
+arrow-u-up-left	e08a	directional pointer pointing arrowhead undo return u-turns
+arrow-u-up-right	e08c	directional pointer pointing arrowhead redo u-turns
+arrow-up	e08e	directional pointer pointing arrowhead
+arrow-up-left	e090	directional pointer pointing arrowhead
+arrow-up-right	e092	directional pointer pointing arrowhead
+arrows-clockwise	e094	*updated* directional pointer pointing arrowhead redo refreshing sync synchronize rotate spin flip
+arrows-counter-clockwise	e096	*updated* directional pointer pointing arrowhead undo refreshing rotate spin flip
+arrows-down-up	e098	*updated* directional pointer pointing arrowhead
+arrows-horizontal	eb06	*updated* directional pointer cursor resize expand left right
+arrows-in	e09a	*updated* directional pointer pointing arrowhead collapse minimize resize shrink
+arrows-in-cardinal	e09c	*updated* directional pointer pointing arrowhead collapse minimize resize shrink
+arrows-in-line-horizontal	e530	*updated* directional pointer pointing arrowhead close center align
+arrows-in-line-vertical	e532	*updated* directional pointer pointing arrowhead close center align
+arrows-in-simple	e09e	*updated* directional pointer pointing arrowhead collapse minimize resize
+arrows-left-right	e0a0	*updated* directional pointer pointing arrowhead
+arrows-merge	ed3e	*updated* arrowheads join combine
+arrows-out	e0a2	*updated* directional pointer pointing arrowhead expand fullscreen resize grow
+arrows-out-cardinal	e0a4	*updated* directional pointer pointing arrowhead expand fullscreen resize pan move grow
+arrows-out-line-horizontal	e534	*updated* directional pointer pointing arrowhead open split
+arrows-out-line-vertical	e536	*updated* directional pointer pointing arrowhead open split
+arrows-out-simple	e0a6	*updated* directional pointer pointing arrowhead expand fullscreen resize
+arrows-split	ed3c	*updated* arrowheads fork
+arrows-vertical	eb04	*updated* directional pointer cursor resize expand up down
+article	e0a8	reading writing journals periodicals text newspaper
+article-medium	e5e0	*updated* reading writing journals periodicals text newspaper
+article-ny-times	e5e2	*updated* reading writing journals periodicals text news newspaper nyt new york times
+asclepius	ee34	*new* caduceus staff mythology rx medicine drugs pharmacy pharmacist pharmaceuticals doctor hospital snake mercury hermes
+asterisk	e0aa	star wildcard bullet point 6 emergency
+asterisk-simple	e832	*updated* star wildcard bullet point 5 emergency
+at	e0ac	@ address email at symbol commercial at arobase
+atom	e5e4	atomic nucleus nuclear reactor science physics electron automation react
+avocado	ee04	*new* food vegetable veggie fruit groceries market
+axe	e9fc	*new* tools carpentry forestry construction
+baby	e774	infant child children toddler
+baby-carriage	e818	*new* pram stroller infant child children toddler
+backpack	e922	knapsack camping school bag
+backspace	e0ae	keyboard remove delete
+bag	e0b0	suitcase valise baggage folders portfolio
+bag-simple	e5e6	suitcase valise baggage folders portfolio
+balloon	e76c	helium birthday party
+bandaids	e0b2	bandages medical medicine first aid injury
+bank	e0b4	banking checking money savings deposit withdraw places locations
+barbell	e0b6	gym weights dumbbells strength training workout exercises fitness
+barcode	e0b8	upc qr products shopping scanner
+barn	ec72	*new* animals livestock buildings farming agriculture
+barricade	e948	construction safety gate
+baseball	e71a	sports mlb
+baseball-cap	ea28	clothes clothing sports hat
+baseball-helmet	ee4a	*new* sports mlb
+basket	e964	ecommerce market cart buying shopping groceries checkout places locations
+basketball	e724	sports nba
+bathtub	e81e	bath shower bathroom faucet
+battery-charging	e0ba	charged charger charging power
+battery-charging-vertical	e0bc	charged charger charging power
+battery-empty	e0be	charged charger charging power dead
+battery-full	e0c0	charged charger charging power filled
+battery-high	e0c2	charged charger charging power
+battery-low	e0c4	charged charger charging power
+battery-medium	e0c6	charged charger charging power
+battery-plus	e808	charged charger charging power
+battery-plus-vertical	ec50	charged charger charging power
+battery-vertical-empty	e7c6	charged charger charging power dead
+battery-vertical-full	e7c4	charged charger charging power
+battery-vertical-high	e7c2	charged charger charging power
+battery-vertical-low	e7be	charged charger charging power
+battery-vertical-medium	e7c0	charged charger charging power
+battery-warning	e0c8	charged charger charging power empty critical
+battery-warning-vertical	e0ca	charged charger charging power empty critical
+beach-ball	ed24	*new* sports ocean party
+beanie	ea2a	*new* clothes clothing sports hat winter
+bed	e0cc	hotels accommodations sleeping places locations medical hospital
+beer-bottle	e7b0	drinks beverages places locations bars restaurants food dining
+beer-stein	eb62	drinks beverages places locations bars restaurants food dining
+behance-logo	e7f4	logos illustration ui interface
+bell	e0ce	alarm notifications times timer clock schedule events ringer calls
+bell-ringing	e5e8	alarm notifications times timer clock schedule events ringer calls
+bell-simple	e0d0	alarm notifications times timer clock schedule events ringer calls
+bell-simple-ringing	e5ea	alarm notifications times timer clock schedule events ringer calls
+bell-simple-slash	e0d2	alarm notifications times timer clock schedule events ringer silent silenced disabled
+bell-simple-z	e5ec	alarm notifications times timer clock schedule events ringer snooze
+bell-slash	e0d4	alarm notifications times timer clock schedule events silent silenced ringer calls disabled
+bell-z	e5ee	alarm notifications times timer clock schedule events ringer snooze
+belt	ea2c	*new* clothes clothing
+bezier-curve	eb00	shapes drawing path pen vector
+bicycle	e0d6	bikers bicycling cyclists transit transportation commuter exercises fitness
+binary	ee60	*new* digital 0 1 programming coding executable
+binoculars	ea64	telescope glasses search find explore
+biohazard	e9e0	*new* contamination quarantine toxic poison danger caution
+bird	e72c	*updated* animals pets
+blueprint	eda0	*new* architecture layout floorplan building construction
+bluetooth	e0da	wireless connection connected connectivity
+bluetooth-connected	e0dc	wireless connection connected connectivity
+bluetooth-slash	e0de	wireless connection connectivity disconnected disabled
+bluetooth-x	e0e0	wireless connection connectivity disconnected errors
+boat	e786	ferry ship cruise vehicles public transit transportation commuter traveling sailing places locations
+bomb	ee0a	*new* gaming grenade explosive war weapon fuse
+bone	e7f2	dogbone
+book	e0e2	reading reader novel story library
+book-bookmark	e0e4	reading reader novel story library favorites favorited
+book-open	e0e6	*updated* reading reader novel story library
+book-open-text	e8f2	*updated* reading reader novel story library
+book-open-user	ede0	*new* reading reader easy read library places locations
+bookmark	e0e8	reading reader novel story placeholder favorites favorited library
+bookmark-simple	e0ea	reading reader novel story placeholder favorites favorited library
+bookmarks	e0ec	reading reader novel story placeholder favorites favorited library
+bookmarks-simple	e5f0	reading reader novel story placeholder favorites favorited library
+books	e758	reading reader bookshelf library places locations
+boot	ecca	hiking shoes sports exercise
+boules	e722	*new* balls sports pétanque raffa bocce boule lyonnaise lawn bowls
+bounding-box	e6ce	polygon shapes outline corners rectangle
+bowl-food	eaa4	ramen food meal eating restaurants dining locations
+bowl-steam	e8e4	*new* food meal eating restaurants dining locations
+bowling-ball	ea34	*new* sports alley
+box-arrow-down	e00e	saved saving archived archiving archival downloaded downloading
+box-arrow-up	ee54	*new* unarchive archival upload
+boxing-glove	ea36	*new* sports combat martial arts fight gym
+brackets-angle	e862	code angle brackets angle braces
+brackets-curly	e860	code curly brackets curly braces
+brackets-round	e864	code parentheses round brackets round braces
+brackets-square	e85e	code square brackets square braces array
+brain	e74e	mind mental
+brandy	e6b4	drinks beverages whiskey cocktail places locations bars restaurants food dining
+bread	e81c	*new* food meal bakery sandwich gluten loaf toast slice
+bridge	ea68	travel transportation infrastucture
+briefcase	e0ee	suitcase valise baggage folders portfolio
+briefcase-metal	e5f2	suitcase valise baggage folders portfolio
+broadcast	e0f2	radio hotspot wifi emit
+broom	ec54	sweeping cleaning
+browser	e0f4	web browsers windows internet website webpage chrome edge firefox
+browsers	e0f6	web browsers windows internet website webpage chrome edge firefox
+bug	e5f4	debug errors insect ladybug
+bug-beetle	e5f6	debug errors insect ladybug
+bug-droid	e5f8	debug errors insect android google
+building	e100	*new* places locations company business buildings
+building-apartment	e0fe	*new* places locations buildings
+building-office	e0ff	*new* places locations company business buildings
+buildings	e102	places locations company business
+bulldozer	ec6c	*new* vehicles construction earth mover dig digger
+bus	e106	vehicles automobile public transit transportation commuter traveling places locations
+butterfly	ea6e	animals insects moth
+cable-car	e49c	*new* vehicles gondola skiing mountains public transit transportation commuter traveling places locations
+cactus	e918	*updated* plants cacti desert western
+caduceus	ee34	
+cake	e780	dessert birthday celebration event
+calculator	e538	addition sum subtraction difference multiply multiplication product divide division divisor dividend quotient equals equality mathematics arithmetic + - ± × ÷ =
+calendar	e108	dates times events schedule 12
+calendar-blank	e10a	dates times events schedule none
+calendar-check	e712	dates times events schedule todo checklist
+calendar-dot	e7b2	*new* dates times events schedule today
+calendar-dots	e7b4	*new* dates times events schedule
+calendar-heart	e8b0	*new* dates times events schedule favorite star
+calendar-minus	ea14	*new* dates times events schedule remove delete
+calendar-plus	e714	dates times events schedule add
+calendar-slash	ea12	*new* dates times events schedule remove delete cancel. unavailable
+calendar-star	e8b2	*new* dates times events schedule favorite star
+calendar-x	e10c	dates times events schedule closed cancelled
+call-bell	e7de	service bell reception attendant concierge bell
+camera	e10e	photography pictures lens
+camera-plus	ec58	photography pictures album add
+camera-rotate	e7a4	photography pictures orientation portrait landscape selfie flip
+camera-slash	e110	photography pictures lens disabled
+campfire	e9d8	camping flame bonfire outdoors
+car	e112	*updated* cars vehicles automobile transit transportation traveling
+car-battery	ee30	*new* charged charger charging power voltage electricity
+car-profile	e8cc	cars vehicles automobile transit transportation traveling
+car-simple	e114	cars vehicles automobile transit transportation traveling
+cardholder	e5fa	wallet money payment paying purchase
+cards	e0f8	card slides slideshow windows website webpage layers
+cards-three	ee50	*new* card slides slideshow windows website webpage layers stack
+caret-circle-double-down	e116	chevron directional pointer pointing arrowhead triangle
+caret-circle-double-left	e118	chevron directional pointer pointing arrowhead triangle
+caret-circle-double-right	e11a	chevron directional pointer pointing arrowhead triangle
+caret-circle-double-up	e11c	chevron directional pointer pointing arrowhead triangle
+caret-circle-down	e11e	chevron directional pointer pointing arrowhead triangle
+caret-circle-left	e120	chevron directional pointer pointing arrowhead triangle
+caret-circle-right	e122	chevron directional pointer pointing arrowhead triangle
+caret-circle-up	e124	chevron directional pointer pointing arrowhead triangle
+caret-circle-up-down	e13e	chevron directional pointer pointing arrowhead triangle
+caret-double-down	e126	chevron directional pointer pointing arrowhead triangle
+caret-double-left	e128	chevron directional pointer pointing arrowhead triangle
+caret-double-right	e12a	chevron directional pointer pointing arrowhead triangle
+caret-double-up	e12c	chevron directional pointer pointing arrowhead triangle
+caret-down	e136	chevron directional pointer pointing arrowhead triangle
+caret-left	e138	chevron directional pointer pointing arrowhead triangle
+caret-line-down	e134	*new* chevron directional pointer pointing arrowhead triangle
+caret-line-left	e132	*new* chevron directional pointer pointing arrowhead triangle
+caret-line-right	e130	*new* chevron directional pointer pointing arrowhead triangle
+caret-line-up	e12e	*new* chevron directional pointer pointing arrowhead triangle
+caret-right	e13a	chevron directional pointer pointing arrowhead triangle
+caret-up	e13c	chevron directional pointer pointing arrowhead triangle
+caret-up-down	e140	chevron directional pointer pointing arrowhead triangle
+carrot	ed38	food vegetable veggie groceries market
+cash-register	ed80	*new* retail point-of-sale pos transaction sales till
+cassette-tape	ed2e	recording audio album music
+castle-turret	e9d0	*updated* chess rook
+cat	e748	pets animals kitty kitten
+cell-signal-full	e142	wireless cellular phone mobile network connection connectivity reception service
+cell-signal-high	e144	wireless cellular phone mobile network connection connectivity reception service
+cell-signal-low	e146	wireless cellular phone mobile network connection connectivity reception service
+cell-signal-medium	e148	wireless cellular phone mobile network connection connectivity reception service
+cell-signal-none	e14a	wireless cellular phone mobile network connection connectivity reception service
+cell-signal-slash	e14c	wireless cellular phone mobile network connection connectivity disconnected disabled reception service
+cell-signal-x	e14e	wireless cellular phone mobile network connection connectivity reception disconnected errors service
+cell-tower	ebaa	*new* wireless cellular broadcast phone mobile network connection connectivity
+certificate	e766	*updated* awards certification degree diploma
+chair	e950	seat furniture
+chalkboard	e5fc	blackboard whiteboard classroom teacher education school college university
+chalkboard-simple	e5fe	*updated* blackboard whiteboard classroom teacher education school college university
+chalkboard-teacher	e600	blackboard whiteboard classroom education school college university
+champagne	eaca	glass drinks beverages wine places locations bars restaurants food dining
+charging-station	e8d0	ev charge fuel pump
+chart-bar	e150	graphs graphing charts statistics histogram analyze analysis
+chart-bar-horizontal	e152	graphs graphing charts statistics histogram analyze analysis
+chart-donut	eaa6	graphs graphing charts statistics analyze analysis circle
+chart-line	e154	graphs graphing charts statistics analyze analysis stocks
+chart-line-down	e8b6	*updated* graphs graphing charts statistics analyze analysis stocks
+chart-line-up	e156	*updated* graphs graphing charts statistics analyze analysis stocks
+chart-pie	e158	graphs graphing charts statistics circle analyze analysis
+chart-pie-slice	e15a	*updated* graphs graphing charts statistics circle analyze analysis
+chart-polar	eaa8	graphs graphing charts statistics analyze analysis circle
+chart-scatter	eaac	graphs graphing charts statistics analyze analysis
+chat	e15c	send sent messages messaging sms texting comment square bubble
+chat-centered	e160	send sent messages messaging sms texting comment square bubble
+chat-centered-dots	e164	send sent messages messaging sms texting comment square bubble
+chat-centered-slash	e162	*new* messages messaging sms texting comment square bubble
+chat-centered-text	e166	send sent messages messaging sms texting comment square bubble
+chat-circle	e168	send sent messages messaging sms texting comment round bubble
+chat-circle-dots	e16c	send sent messages messaging sms texting comment round bubble
+chat-circle-slash	e16a	*new* messages messaging sms texting comment round bubble
+chat-circle-text	e16e	send sent messages messaging sms texting comment round bubble
+chat-dots	e170	send sent messages messaging sms texting comment square bubble
+chat-slash	e15e	*new* messages messaging sms texting comment square bubble
+chat-teardrop	e172	send sent messages messaging sms texting comment bubble
+chat-teardrop-dots	e176	send sent messages messaging sms texting comment bubble
+chat-teardrop-slash	e174	*new* messages messaging sms texting comment bubble
+chat-teardrop-text	e178	send sent messages messaging sms texting comment bubble
+chat-text	e17a	send sent messages messaging sms texting comment square bubble
+chats	e17c	send sent messages messaging sms texting comment square bubble
+chats-circle	e17e	send sent messages messaging sms texting comment round bubble
+chats-teardrop	e180	send sent messages messaging sms texting comment bubble
+check	e182	todo to-do task list checkbox ok done
+check-circle	e184	todo to-do task list checkbox round ok done
+check-fat	eba6	todo to-do task list checkbox ok done
+check-square	e186	todo to-do task list checkbox rectangle ok done
+check-square-offset	e188	*updated* todo to-do task list checkbox rectangle ok done
+checkerboard	e8c4	*new* crossword
+checks	e53a	*updated* todo task to-do list checkbox ok done
+cheers	ea4a	*new* glass drinks beverages champagne toast places locations bars restaurants food dining
+cheese	e9fe	*new* dairy wedge food dining
+chef-hat	ed8e	*new* cooking cuisine kitchen clothes clothing
+cherries	e830	*new* food fruit cherry groceries market
+church	ecea	christ christianity cathedral religion worship
+cigarette	ed90	*new* smoking tobacco
+cigarette-slash	ed92	*new* non-smoking tobacco
+circle	e18a	round shapes polygons
+circle-dashed	e602	missing round shapes polygons
+circle-half	e18c	round shapes contrast brightness
+circle-half-tilt	e18e	round shapes contrast brightness
+circle-notch	eb44	round shapes loading loader spinner waiting progress
+circle-wavy	e604	
+circle-wavy-check	e606	
+circle-wavy-question	e608	
+circle-wavy-warning	e60c	
+circles-four	e190	round shapes polygons 4
+circles-three	e192	round shapes polygons 3 asana
+circles-three-plus	e194	round shapes polygons 3 +
+circuitry	e9c2	processor microchip computer circuit electronics motherboard
+city	ea6a	*new* skyline skyscrapers places locations buildings
+clipboard	e196	copy copied checklist
+clipboard-text	e198	copy copied checklist
+clock	e19a	times timer alarm schedule events watch
+clock-afternoon	e19c	times timer alarm schedule events watch
+clock-clockwise	e19e	times timer alarm schedule events restore fast forward update
+clock-countdown	ed2c	times timer alarm schedule events watch
+clock-counter-clockwise	e1a0	times timer alarm schedule events backup rewind history
+clock-user	edec	*new* times timer shift schedule events watch
+closed-captioning	e1a4	subtitles television tv transcribed transcription accessibility a11y
+cloud	e1aa	serverless backup storage meteorology cloudy overcast
+cloud-arrow-down	e1ac	serverless backup storage download
+cloud-arrow-up	e1ae	serverless backup storage upload
+cloud-check	e1b0	serverless backup storage sync synchronized
+cloud-fog	e53c	meteorology cloudy overcast foggy mist haze
+cloud-lightning	e1b2	meteorology cloudy overcast stormy thunderstorm
+cloud-moon	e53e	meteorology cloudy partly cloudy night evening
+cloud-rain	e1b4	meteorology cloudy rainy raining stormy rainstorm
+cloud-slash	e1b6	serverless backup storage sync disabled
+cloud-snow	e1b8	meteorology cloudy snowy snowing stormy snowstorm
+cloud-sun	e540	meteorology cloudy partly cloudy partly sunny
+cloud-warning	ea98	serverless backup storage errors
+cloud-x	ea96	serverless backup storage errors
+clover	edc8	*new* four leaf clover plants luck lucky irish
+club	e1ba	clubs suits cards gambling casino gaming
+coat-hanger	e7fe	clothing clothes closet
+coda-logo	e7ce	project management productivity documentation wiki logos
+code	e1bc	angle brackets angle braces snippets
+code-block	eafe	angle brackets angle braces snippets
+code-simple	e1be	angle brackets angle braces snippets
+codepen-logo	e978	ide logos
+codesandbox-logo	ea06	ide logos
+coffee	e1c2	tea java beverages drinks cafe cup mug espresso cappuccino latte places locations bars restaurants food dining
+coffee-bean	e1c0	*new* tea java beverages drinks cafe cup mug espresso cappuccino latte places locations bars restaurants food dining
+coin	e60e	coins cents change money currency payment paying purchase price sell
+coin-vertical	eb48	cents change money currency payment paying purchase price sell
+coins	e78e	cents change money currency payment paying purchase price sell
+columns	e546	2 shapes polygons box stack list table cards
+columns-plus-left	e544	*new* 2 shapes polygons box stack list table cards prepend insert
+columns-plus-right	e542	*new* 2 shapes polygons box stack list table cards append insert
+command	e1c4	apple keyboard shortcut modifier looped square bowen knot saint john's arms
+compass	e1c8	navigation directions maps safari apple
+compass-rose	e1c6	*new* navigation directions maps cardinal cartography
+compass-tool	ea0e	drawing geometry trigonometry degrees radians measurement protractor compass arc
+computer-tower	e548	desktop pc imac
+confetti	e81a	tada party emoji
+contactless-payment	ed42	purchase credit card nfc
+control	eca6	ctrl key keyboard shortcut caret
+cookie	e6ca	privacy dessert food dining
+cooking-pot	e764	stew kitchen steaming restaurants food dining
+copy	e1ca	duplicated copied clipboard
+copy-simple	e1cc	duplicated copied clipboard
+copyleft	e86a	🄯 intellectual property copr. symbol
+copyright	e54a	© intellectual property copr. symbol
+corners-in	e1ce	*updated* collapse windowed minimized
+corners-out	e1d0	*updated* expand fullscreen maximized
+couch	e7f6	furniture seat
+court-basketball	ee36	*new* sports nba
+cow	eabe	*new* animals livestock beef bull milk dairy
+cowboy-hat	ed12	*new* clothes clothing stetson
+cpu	e610	processor microchip computer circuit
+crane	ed48	*new* construction industry
+crane-tower	ed49	*new* construction industry
+credit-card	e1d2	debit visa mastercard money payment paying purchase swipe
+cricket	ee12	*new* sports ball bat
+crop	e1d4	photography clip screenshots
+cross	e8a0	dagger crucifix christ christianity religion worship symbol
+crosshair	e1d6	geolocation gps aiming targeting
+crosshair-simple	e1d8	geolocation gps aiming targeting
+crown	e614	*updated* king queen royalty monarch ruler leader chess
+crown-cross	ee5e	*new* king queen royalty monarch ruler leader chess
+crown-simple	e616	*updated* king queen royalty monarch ruler leader chess
+cube	e1da	square box 3d volume blocks
+cube-focus	ed0a	augmented reality ar virual reality vr 3d scan
+cube-transparent	ec7c	square box 3d volume blocks necker
+currency-btc	e618	money btc bitcoin crypto cryptocurrency payment paying purchase
+currency-circle-dollar	e54c	money usd payment paying purchase
+currency-cny	e54e	money yuan payment paying purchase
+currency-dollar	e550	money usd payment paying purchase
+currency-dollar-simple	e552	money usd payment paying purchase
+currency-eth	eada	money ethereum crypto cryptocurrency payment paying purchase
+currency-eur	e554	money euros payment paying purchase
+currency-gbp	e556	money pounds sterling payment paying purchase
+currency-inr	e558	money rupees payment paying purchase
+currency-jpy	e55a	money yen payment paying purchase
+currency-krw	e55c	money won payment paying purchase
+currency-kzt	ec4c	money kazakhstan tenge payment paying purchase
+currency-ngn	eb52	money nigeria naira payment paying purchase
+currency-rub	e55e	money rubles payment paying purchase
+cursor	e1dc	pointer arrowhead mouse click
+cursor-click	e7c8	pointer arrowhead mouse
+cursor-text	e7d8	i-beam input select
+cylinder	e8fc	shapes tube
+database	e1de	saved saving archived archiving archival hard disk storage hdd servers databases
+desk	ed16	*new* furniture workspace table
+desktop	e560	computer pc imac tower
+desktop-tower	e562	*updated* computer pc imac
+detective	e83e	incognito police law enforcement spy secret
+dev-to-logo	ed0e	reading writing social media logos
+device-mobile	e1e0	cellphone cellular
+device-mobile-camera	e1e2	cellphone cellular
+device-mobile-slash	ee46	*new* cellphone cellular
+device-mobile-speaker	e1e4	cellphone cellular
+device-rotate	edf2	*new* orientation landscape portrait spin flip
+device-tablet	e1e6	cellphone cellular ipad phablet
+device-tablet-camera	e1e8	cellphone cellular ipad phablet
+device-tablet-speaker	e1ea	cellphone cellular ipad phablet
+devices	eba4	responsive cellphone cellular tablet destop
+diamond	e1ec	rectangle shapes polygons diamonds suits cards gambling casino gaming
+diamonds-four	e8f4	shapes grid component
+dice-five	e1ee	die rolling gamble gambling casino gaming 5
+dice-four	e1f0	die rolling gamble gambling casino gaming 4
+dice-one	e1f2	die rolling gamble gambling casino gaming 1
+dice-six	e1f4	die rolling gamble gambling casino gaming 6
+dice-three	e1f6	die rolling gamble gambling casino gaming 3
+dice-two	e1f8	die rolling gamble gambling casino gaming 2
+disc	e564	cd-rom compact disk album record
+disco-ball	ed98	*new* danging club 70s
+discord-logo	e61a	logos messages messaging chat
+divide	e1fa	division divisor dividend quotient mathematics arithmetic calculator
+dna	e924	double helix gene genetics
+dog	e74a	pets animals puppy
+door	e61c	entrance exit
+door-open	e7e6	entrance exit
+dot	ecde	dots circles shapes polygons
+dot-outline	ece0	dots circles shapes polygons
+dots-nine	e1fc	grid circles shapes polygons 9
+dots-six	e794	*updated* drag handle knurling circles shapes polygons 6
+dots-six-vertical	eae2	*updated* drag handle knurling circles shapes polygons 6
+dots-three	e1fe	menu overflow circles shapes polygons 3 ellipsis ellipses more
+dots-three-circle	e200	menu overflow circles shapes polygons 3 ellipsis ellipses more
+dots-three-circle-vertical	e202	menu overflow circles shapes polygons 3 ellipsis ellipses more
+dots-three-outline	e204	menu overflow circles shapes polygons 3 ellipsis ellipses more
+dots-three-outline-vertical	e206	menu overflow circles shapes polygons 3 ellipsis ellipses more
+dots-three-vertical	e208	menu overflow circles shapes polygons 3 ellipsis ellipses more
+download	e20a	saved saving archived archiving archival downloaded downloading hard drive disk
+download-simple	e20c	*updated* saved saving archived archiving archival downloaded downloading hard drive disk import
+dress	ea7e	clothes clothing
+dresser	e94e	*new* furniture bedroom storage drawers wardrobe
+dribbble-logo	e20e	logos round basketball sports design
+drone	ed74	*new* aerial uav photography remote
+drop	e210	droplet teardrop raindrop raining meteorology water blur
+drop-half	e566	droplet teardrop raindrop humidity water contrast brightness
+drop-half-bottom	eb40	droplet teardrop raindrop humidity water contrast brightness
+drop-simple	ee32	*new* droplet teardrop raindrop raining humidity meteorology water blur
+drop-slash	e954	*new* droplet teardrop raindrop raining humidity meteorology water blur disabled
+dropbox-logo	e7d0	cloud storage backup logos
+ear	e70c	hearing audio sound
+ear-slash	e70e	hearing audio sound mute accessible
+egg	e812	chicken food meal baby hatch
+egg-crack	eb64	chicken food meal baby hatch break
+eject	e212	disconnect
+eject-simple	e6ae	disconnect
+elevator	ecc0	lift
+empty	edbc	*new* ∅ empty set member mathematics arithmetic calculator null
+engine	ea80	*updated* motor repair vehicles automobile
+envelope	e214	mail email send sent message post letter
+envelope-open	e216	mail email send sent message read post letter
+envelope-simple	e218	mail email send sent message post letter
+envelope-simple-open	e21a	mail email send sent message read post letter
+equalizer	ebbc	music audio meter volume spectrum eq deezer
+equals	e21c	= equality equivalent equivalence mathematics arithmetic calculator
+eraser	e21e	write writing editing undo deleted
+escalator-down	ecba	stairs
+escalator-up	ecbc	stairs
+exam	e742	text examination paper school grade
+exclamation-mark	ee44	*new* ! alert warning caution interjection punctuation symbol
+exclude	e882	venn-diagram difference intersection
+exclude-square	e880	venn-diagram difference intersection
+export	eaf0	share send to arrows
+eye	e220	visible hidden show hide visibility view
+eye-closed	e222	visible hidden show hide visibility view invisible private
+eye-slash	e224	visible hidden show hide visibility view invisible eyelashes disabled private
+eyedropper	e568	colors color picker sample arts
+eyedropper-sample	eac4	colors color picker arts
+eyeglasses	e7ba	vision spectacles
+eyes	ee5c	*new* look glance
+face-mask	e56a	ppe facemask covid-19 coronavirus flu cold
+facebook-logo	e226	logos social media
+factory	e760	industry manufacture buildings places locations
+faders	e228	music audio sliders filters equalizer volume settings preferences
+faders-horizontal	e22a	music audio sliders filters equalizer volume settings preferences
+fallout-shelter	e9de	*new* radiation radioactive nuclear bunker contamination quarantine toxic danger caution
+fan	e9f2	desk fan air conditioning
+farm	ec70	*new* farmer field farming agriculture
+fast-forward	e6a6	audio music seek scrub scan ahead skip
+fast-forward-circle	e22c	audio music seek scrub scan ahead skip
+feather	e9c0	bird
+fediverse-logo	ed66	*new* social media decentralized
+figma-logo	e22e	*updated* logos drawing art illustration ui interface prototype prototyping
+file	e230	documents files save write page
+file-archive	eb2a	documents zip compression
+file-arrow-down	e232	documents files save write download directional pointer pointing arrowhead
+file-arrow-up	e61e	documents files save write upload directional pointer pointing arrowhead
+file-audio	ea20	documents music sound
+file-c	eb32	*new* documents code
+file-c-sharp	eb30	*new* documents code c#
+file-cloud	e95e	documents sync
+file-code	e914	documents
+file-cpp	eb2e	*new* documents code c++
+file-css	eb34	documents code
+file-csv	eb1c	documents data
+file-dashed	e704	documents files browse draft open dotted
+file-doc	eb1e	documents word microsoft
+file-dotted	e704	
+file-html	eb38	*updated* documents code
+file-image	ea24	documents pictures photograph
+file-ini	eb33	*new* documents
+file-jpg	eb1a	documents pictures photograph jpeg
+file-js	eb24	documents code javascript
+file-jsx	eb3a	documents code javascript
+file-lock	e95c	documents secure locked private
+file-magnifying-glass	e238	documents files search find locate browse missing
+file-md	ed50	*new* documents notes markdown
+file-minus	e234	documents files delete write remove -
+file-pdf	e702	documents files acrobat
+file-plus	e236	documents files save write add new create +
+file-png	eb18	documents pictures photograph
+file-ppt	eb20	documents powerpoint microsoft
+file-py	eb2c	*new* documents code python
+file-rs	eb28	documents code rust
+file-search	e238	
+file-sql	ed4e	documents database
+file-svg	ed08	documents images vector
+file-text	e23a	documents files save write
+file-ts	eb26	documents code typescript
+file-tsx	eb3c	documents code typescript
+file-txt	eb35	*new* documents
+file-video	ea22	documents movie
+file-vue	eb3e	documents code
+file-x	e23c	documents files cancelled deleted removed errors
+file-xls	eb22	documents excel microsoft
+file-zip	e958	documents archive compression
+files	e710	documents open library
+film-reel	e8c0	videography films movies recording
+film-script	eb50	screenplay movie
+film-slate	e8c2	*updated* clapper movie
+film-strip	e792	camera photography darkroom movie analog
+fingerprint	e23e	security secured authentication authenticated login locked biometrics encrypted encryption
+fingerprint-simple	e240	security secured authentication authenticated login locked biometrics encrypted encryption
+finn-the-human	e56c	adventure time cartoons television tv character
+fire	e242	flame burning match lighter
+fire-extinguisher	e9e8	safety prevention emergency hazard danger caution
+fire-simple	e620	flame burning match lighter
+fire-truck	e574	*new* first-aid emt medical medicine injury safety emergency firefighter
+first-aid	e56e	hospital cross medical medicine injury safety emergency doctor
+first-aid-kit	e570	bandages medical medicine injury safety emergency doctor
+fish	e728	animals pets food seafood restaurants dining
+fish-simple	e72a	animals pets food seafood restaurants dining
+flag	e244	country countries finished completed flags
+flag-banner	e622	ribbon country countries finished completed flags swallowtail
+flag-banner-fold	ecf2	*new* ribbon country countries finished completed flags swallowtail
+flag-checkered	ea38	flags race racing finish line
+flag-pennant	ecf0	flags race sports team
+flame	e624	fire burning match lighter
+flashlight	e246	torch find search locate
+flask	e79e	beaker science chemistry experiment erlenmeyer
+flip-horizontal	ed6a	*new* mirror rotate invert
+flip-vertical	ed6c	*new* mirror rotate invert
+floppy-disk	e248	diskette directory directories folders documents files save write
+floppy-disk-back	eaf4	*updated* diskette directory directories folders documents files save write
+flow-arrow	e6ec	*updated* flowchart arrowhead
+flower	e75e	plants green environmental
+flower-lotus	e6cc	plants green environmental spirituality
+flower-tulip	eacc	plants green environmental
+flying-saucer	eb4a	ufo space aliens extra terrestrial sci-fi
+folder	e24a	directory directories files folders
+folder-dashed	e8f8	directory directories files folders missing temporary dotted
+folder-dotted	e8f8	
+folder-lock	ea3c	directory directories files folders private secure
+folder-minus	e254	directory directories files delete write remove -
+folder-notch	e24a	
+folder-notch-minus	e254	
+folder-notch-open	e256	
+folder-notch-plus	e258	
+folder-open	e256	directory directories files folders load
+folder-plus	e258	directory directories files save write add new create +
+folder-simple	e25a	directory directories files folders
+folder-simple-dashed	ec2a	directory directories files folders missing temporary dotted
+folder-simple-dotted	ec2a	
+folder-simple-lock	eb5e	directory directories files folders private secure
+folder-simple-minus	e25c	directory directories files delete write remove -
+folder-simple-plus	e25e	directory directories files save write add new create +
+folder-simple-star	ec2e	directory directories files folders favorite starred
+folder-simple-user	eb60	directory directories files folders personal
+folder-star	ea86	directory directories files folders favorite starred
+folder-user	eb46	directory directories files folders personal
+folders	e260	directory directories files folders copy copied duplicated
+football	e718	sports american football nfl
+football-helmet	ee4c	*new* sports american football nfl
+footprints	ea88	path trail walk route hike hiking
+fork-knife	e262	food meal eating restaurants dining utensils
+four-k	ea5c	*new* uhd resolution video
+frame-corners	e626	expand fullscreen maximized resize windowed capture
+framer-logo	e264	logos interface ui motion prototype prototyping
+function	ebe4	mathematics arithmetic f-stop
+funnel	e266	filters refine sorting
+funnel-simple	e268	filters refine sorting
+funnel-simple-x	e26a	*new* filters refine sorting
+funnel-x	e26c	*new* filters refine sorting
+game-controller	e26e	gaming video games nintendo switch sony playstation microsoft xbox
+garage	ecd6	vehicles automobile buildings transportation
+gas-can	e8ce	jerrycan petrol fuel gasoline
+gas-pump	e768	gas station petrol fuel gasoline
+gauge	e628	dashboard meter speed speedometer odometer performance
+gavel	ea32	judge justice legal law court hammer government
+gear	e270	8 settings setup preferences cogs gears machinery mechanical
+gear-fine	e87c	setup preferences cogs gears machinery mechanical
+gear-six	e272	6 settings setup preferences cogs gears machinery mechanical
+gender-female	e6e0	woman feminine venus
+gender-intersex	e6e6	transgender non-binary
+gender-male	e6e2	man masculine mars
+gender-neuter	e6ea	agender non-binary asexual
+gender-nonbinary	e6e4	intersex non-binary
+gender-transgender	e6e8	intersex non-binary
+ghost	e62a	pac-man spirit scary halloween
+gif	e274	gifs .gif giphy
+gift	e276	presents holiday birthday
+git-branch	e278	*updated* github vcs source control version control versioning branches
+git-commit	e27a	github vcs source control version control versioning commits
+git-diff	e27c	*updated* github vcs source control version control versioning difference compare
+git-fork	e27e	*updated* github vcs source control version control versioning split
+git-merge	e280	*updated* github vcs source control version control versioning split
+git-pull-request	e282	*updated* github vcs source control version control versioning merge request
+github-logo	e576	octocat vcs source control version control versioning branches
+gitlab-logo	e694	vcs source control version control versioning branches
+gitlab-logo-simple	e696	vcs source control version control versioning branches
+globe	e288	world earth global planet circle round internationalization i18n languages country countries geography internet
+globe-hemisphere-east	e28a	world earth global planet circle round internationalization i18n languages country countries geography europe africa asia australia
+globe-hemisphere-west	e28c	world earth global planet circle round internationalization i18n languages country countries geography north america south america
+globe-simple	e28e	world earth global planet circle round internationalization i18n languages country countries geography
+globe-simple-x	e284	*new* world earth global planet circle round internationalization i18n languages country countries geography internet
+globe-stand	e290	world global planet circle round internationalization i18n languages country countries geography
+globe-x	e286	*new* world earth global planet circle round internationalization i18n languages country countries geography internet
+goggles	ecb4	swim swimming sports exercise olympics aquatics
+golf	ea3e	*new* sports pga tee ball
+goodreads-logo	ed10	*updated* reading books social media logos
+google-cardboard-logo	e7b6	virtual reality vr logos
+google-chrome-logo	e976	web browsers internet
+google-drive-logo	e8f6	cloud storage backup logos
+google-logo	e292	logos search engine phone mobile android
+google-photos-logo	eb92	album pictures photography
+google-play-logo	e294	logos games apps applications play store app store phone mobile android
+google-podcasts-logo	eb94	audio
+gps	edd8	*new* geolocation location navigation
+gps-fix	edd6	*new* geolocation location navigation
+gps-slash	edd4	*new* geolocation location navigation disabled
+gradient	eb42	fade ombre opacity
+graduation-cap	e62c	classroom teacher education school college university degree graduate hat
+grains	ec68	wheat gluten farm farming agriculture
+grains-slash	ec6a	gluten-free wheat gluten farm farming agriculture
+graph	eb58	nodes tree
+graphics-card	e612	*new* graphics card microchip computer circuit
+greater-than	edc4	*new* > greater than gt comparison mathematics arithmetic calculator
+greater-than-or-equal	eda2	*new* ≥ greater than or equal gte comparison mathematics arithmetic calculator
+grid-four	e296	4 apps applications squares tiles cells tables tabular spreadsheets excel
+grid-nine	ec8c	9 apps applications squares tiles cells tables tabular spreadsheets excel
+guitar	ea8a	music instrument
+hair-dryer	ea66	*new* blow dryer beauty grooming salon
+hamburger	e790	fast food party places locations restaurants food dining
+hammer	e80e	tools carpentry construction
+hand	e298	pointers cursors emoji backhand
+hand-arrow-down	ea4e	*new* take receive remove withdraw emoji
+hand-arrow-up	ee5a	*new* give insert deposit donation emoji
+hand-coins	ea8c	donation payment money paying purchase
+hand-deposit	ee82	*new* give insert donation atm emoji
+hand-eye	ea4c	*updated* emoji hamsa evil eye
+hand-fist	e57a	emoji power protest blm
+hand-grabbing	e57c	pointers cursors emoji drag hold
+hand-heart	e810	donation care emoji
+hand-palm	e57e	pointers cursors emoji palm stop wait hamsa 5
+hand-peace	e7cc	*new* emoji victory
+hand-pointing	e29a	pointers cursors emoji fingers clicks mouse
+hand-soap	e630	dispenser pump sanitizer disinfectant lotion bottle
+hand-swipe-left	ec94	pointers cursors gesture
+hand-swipe-right	ec92	pointers cursors gesture
+hand-tap	ec90	pointers cursors gesture
+hand-waving	e580	emoji palm wave hello goodbye
+hand-withdraw	ee80	*new* take remove withdrawal atm emoji
+handbag	e29c	suitcases valises baggage purses
+handbag-simple	e62e	suitcases valises baggage purses
+hands-clapping	e6a0	emoji clap applause
+hands-praying	ecc8	emoji religion worship prayer thanks thank you
+handshake	e582	emoji deal agreement
+hard-drive	e29e	saved saving archived archiving archival hard disk storage hdd servers databases
+hard-drives	e2a0	saved saving archived archiving archival hard disk storage hdd servers databases
+hard-hat	ed46	*new* safety construction industry helmet ppe
+hash	e2a2	hashtag octothorpe pound sign number sign tic-tac-toe symbol
+hash-straight	e2a4	hashtag octothorpe pound sign number sign tic-tac-toe symbol
+head-circuit	e7d4	*new* automaton artificial intelligence ai
+headlights	e6fe	brights high beams
+headphones	e2a6	music audio listening
+headset	e584	music audio listening gaming voice chat microphone headphones support customer-service call-center
+heart	e2a8	wellness love healthy like favorites favorited suits cards gambling casino gaming emoji
+heart-break	ebe8	love hate crack split divorce emoji
+heart-half	ec48	wellness love healthy like favorites favorited
+heart-straight	e2aa	wellness love healthy like favorites favorited suits cards gambling casino gaming emoji
+heart-straight-break	eb98	love hate crack split divorce emoji
+heartbeat	e2ac	wellness healthy ecg ekg vitals monitor
+hexagon	e2ae	6 shapes polygons
+high-definition	ea8e	*new* hd resolution video
+high-heel	e8e8	*updated* pumps clothes clothing shoes
+highlighter	ec76	*new* marker write writing editing
+highlighter-circle	e632	write writing editing drawing
+hockey	ec86	*new* sports nhl stick puck
+hoodie	ecd0	clothes clothing sweatshirt
+horse	e2b0	animals equestrian chess knight sports
+hospital	e844	*new* places locations medical medicine emergency doctor buildings
+hourglass	e2b2	times timer alarms clock schedule events waiting progress
+hourglass-high	e2b4	times timer alarms clock schedule events waiting progress
+hourglass-low	e2b6	times timer alarms clock schedule events waiting progress
+hourglass-medium	e2b8	times timer alarms clock schedule events waiting progress
+hourglass-simple	e2ba	times timer alarms clock schedule events waiting progress
+hourglass-simple-high	e2bc	times timer alarms clock schedule events waiting progress
+hourglass-simple-low	e2be	times timer alarms clock schedule events waiting progress
+hourglass-simple-medium	e2c0	times timer alarms clock schedule events waiting progress
+house	e2c2	homes buildings places locations
+house-line	e2c4	*updated* homes buildings places locations
+house-simple	e2c6	homes buildings places locations
+hurricane	e88e	*new* meteorology cyclone storm disaster wind
+ice-cream	e804	food dessert cone
+identification-badge	e6f6	license credentials nametag user verification
+identification-card	e2c8	license badge credentials nametag user verification
+image	e2ca	*updated* pictures photographs photography wallpapers gallery landscape
+image-broken	e7a8	*new* pictures photographs photography wallpapers gallery landscape missing error 404
+image-square	e2cc	pictures photographs photography wallpapers gallery landscape
+images	e836	*updated* pictures photographs photography wallpapers gallery landscape album
+images-square	e834	pictures photographs photography wallpapers gallery landscape album
+infinity	e634	infinite lemniscate figure-eight mathematics arithmetic calculator ∞
+info	e2ce	information help support
+instagram-logo	e2d0	logos social media photography camera
+intersect	e2d2	round join union merge combine intersecting intersection
+intersect-square	e87a	venn-diagram join intersection
+intersect-three	ecc4	venn-diagram join intersection gender pronouns
+intersection	edba	*new* ∩ intersection set member mathematics arithmetic calculator
+invoice	ee42	*new* receipt expense bill
+island	ee06	*new* geography beach ocean tropical palm vacation trip locations places
+jar	e7e0	*new* mason jar kitchen pantry canning preserves food condiments
+jar-label	e7e1	*new* mason jar kitchen pantry canning preserves food condiments
+jeep	e2d4	*updated* vehicles automobile suv cars trucks wrangler off-road transit transportation traveling
+joystick	ea5e	*new* gaming game controller video games arcade game atari
+kanban	eb54	scheduling tasks project management process lean agile
+key	e2d6	padlock security secured authentication authenticated login locked encrypted encryption
+key-return	e782	keyboard enter
+keyboard	e2d8	typing type keys input
+keyhole	ea78	lock security secured authentication authenticated login locked encrypted encryption privacy private
+knife	e636	tools food meal eating restaurants dining utensils
+ladder	e9e4	stairs steps climbing
+ladder-simple	ec26	stairs steps climbing
+lamp	e638	light furniture appliances
+lamp-pendant	ee2e	*new* light furniture appliances
+laptop	e586	computer notebook pc macbook
+lasso	edc6	*new* select selection loop rope cowboy
+lastfm-logo	e842	*new* scrobble music social media
+layout	e6d6	wireframe sidebar ui interface
+leaf	e2da	plants trees branches leaves nodes green environmental
+lectern	e95a	*new* lecture podium pulpit stand speech presentation keynote
+lego	e8c6	*new* toys blocks bricks
+lego-smiley	e8c7	*new* face emoji toys blocks bricks
+lemniscate	e634	
+less-than	edac	*new* < less than lt comparison mathematics arithmetic calculator
+less-than-or-equal	eda4	*new* ≤ less than or equal lte comparison mathematics arithmetic calculator
+letter-circle-h	ebf8	*new* hospital letter glyph character
+letter-circle-p	ec08	*new* parking lot valet vehicles letter glyph character
+letter-circle-v	ec14	*new* vegan letter glyph character
+lifebuoy	e63a	lifebelt lifesaver safety help support nautical boats ships
+lightbulb	e2dc	flashlight bulbs lighting led energy idea
+lightbulb-filament	e63c	flashlight bulbs lighting led energy idea
+lighthouse	e9f6	buildings nautical navigation boats ships safety
+lightning	e2de	meteorology stormy thunderstorm thunderbolt charged charger charging power electricity flash
+lightning-a	ea84	flash auto
+lightning-slash	e2e0	thunderbolt charged charger charging power electricity disabled flash
+line-segment	e6d2	shapes drawing path pen vector
+line-segments	e6d4	shapes drawing path pen vector
+line-vertical	ed70	*new* bar pipe | divider. symbol
+link	e2e2	*updated* anchor hyperlink hypertext chains chained
+link-break	e2e4	anchor hyperlink hypertext chains chained errors broken
+link-simple	e2e6	anchor hyperlink hypertext chains chained
+link-simple-break	e2e8	anchor hyperlink hypertext chains chained errors broken
+link-simple-horizontal	e2ea	anchor hyperlink hypertext chains chained
+link-simple-horizontal-break	e2ec	anchor hyperlink hypertext chains chained errors broken
+linkedin-logo	e2ee	logos jobs employment social media
+linktree-logo	edee	*new* social media links
+linux-logo	eb02	penguin computer animals
+list	e2f0	*updated* hamburger menu overflow menu sidebar 3 ul ol unordered list ordered list checklist lines
+list-bullets	e2f2	*updated* ul unordered list bulleted list checklist
+list-checks	eadc	*updated* checklist todo
+list-dashes	e2f4	*updated* ul unordered list dashed list checklist
+list-heart	ebde	*new* favorites wishlist liked
+list-magnifying-glass	ebe0	search find locate query inspect
+list-numbers	e2f6	*updated* ol ordered list numbered list checklist
+list-plus	e2f8	*updated* ul ol unordered list ordered list checklist add +
+list-star	ebdc	*new* favorites wishlist liked
+lock	e2fa	padlock security secured authentication authenticated login locked encrypted encryption privacy private
+lock-key	e2fe	padlock security secured authentication authenticated login locked encrypted encryption privacy private
+lock-key-open	e300	padlock security unsecured authentication unauthenticated login unlocked unencrypted encryption privacy
+lock-laminated	e302	padlock security secured authentication authenticated login locked encrypted encryption privacy private
+lock-laminated-open	e304	padlock security unsecured authentication unauthenticated login unlocked unencrypted encryption privacy private
+lock-open	e306	padlock security unsecured authentication unauthenticated login unlocked unencrypted encryption privacy
+lock-simple	e308	padlock security secured authentication authenticated login locked encrypted encryption privacy private
+lock-simple-open	e30a	padlock security unsecured authentication unauthenticated login unlocked unencrypted encryption privacy private
+lockers	ecb8	locker room gym storage
+log	ed82	*new* tree stump stick branch
+magic-wand	e6b6	selection wizard games
+magnet	e680	magnetism science physics
+magnet-straight	e682	magnetism science physics
+magnifying-glass	e30c	search find locate query inspect
+magnifying-glass-minus	e30e	search find locate query inspect zoom out -
+magnifying-glass-plus	e310	search find locate query inspect zoom in +
+mailbox	ec1e	*new* email letters messaging post
+map-pin	e316	maps places markers pins locations poi point of interest
+map-pin-area	ee3a	*new* maps places markers pins locations poi point of interest
+map-pin-line	e318	maps places markers pins locations poi point of interest
+map-pin-plus	e314	*new* maps places markers pins locations add point of interest
+map-pin-simple	ee3e	*new* maps places markers pins locations poi point of interest
+map-pin-simple-area	ee3c	*new* maps places markers pins locations poi point of interest
+map-pin-simple-line	ee38	*new* maps places markers pins locations poi point of interest
+map-trifold	e31a	maps places locations cartography geography
+markdown-logo	e508	*new* markup editor .md
+marker-circle	e640	write writing editing drawing
+martini	e31c	glass drinks beverages cocktails places locations bars restaurants food dining
+mask-happy	e9f4	theater costume smile smiling thalia
+mask-sad	eb9e	theater costume cry crying melpomene
+mastodon-logo	ed68	*new* fediverse social media decentralized
+math-operations	e31e	addition sum subtraction difference multiply multiplication product divide division divisor dividend quotient equals equality mathematics arithmetic calculator + - ± × ÷ =
+matrix-logo	ed64	*new* matrix protocol brands logos
+medal	e320	ribbons winning victory awards rosette
+medal-military	ecfc	ribbons winning victory awards military
+medium-logo	e322	logos reading writing news social media
+megaphone	e324	bullhorn announcements loudspeaker broadcast
+megaphone-simple	e642	bullhorn announcements loudspeaker broadcast
+member-of	edc2	*new* ∈ is element of set member mathematics arithmetic calculator
+memory	e9c4	*new* ram microchip computer circuit electronics
+messenger-logo	e6d8	logos facebook social media
+meta-logo	ed02	*updated* facebook logos social media logos
+meteor	e9ba	*new* astronomy asteroid fireball
+metronome	ec8e	music beat tempo bpm
+microphone	e326	audio recording music sound podcast studio
+microphone-slash	e328	audio recording music sound podcast studio muted disabled
+microphone-stage	e75c	audio recording music sound performance concert
+microscope	ec7a	*new* science biology experiment magnify
+microsoft-excel-logo	eb6c	tables spreadsheets tabular
+microsoft-outlook-logo	eb70	email logos
+microsoft-powerpoint-logo	eace	slides slideshow presentation
+microsoft-teams-logo	eb66	chat video conference
+microsoft-word-logo	eb6a	documents word processor doc docx
+minus	e32a	- subtraction difference mathematics arithmetic calculator line horizontal divider
+minus-circle	e32c	- subtraction difference mathematics arithmetic calculator round
+minus-square	ed4c	- subtraction difference mathematics arithmetic calculator
+money	e588	cash dollars paper bills payment paying purchase
+money-wavy	ee68	*new* cash dollars paper bills payment paying purchase
+monitor	e32e	screen television tv displays
+monitor-arrow-up	e58a	*new* screen screencast screenshare upload video movie
+monitor-play	e58c	screen television tv displays screencast video movie
+moon	e330	night evening clear sleep snooze night mode dark mode astronomy stargazing
+moon-stars	e58e	night evening clear sleep snooze night mode dark mode astronomy stargazing constellation
+moped	e824	scooter vehicles vespa transportation travel
+moped-front	e822	scooter vehicles vespa transportation travel
+mosque	ecee	islam muslim religion worship
+motorcycle	e80a	vehicles motorbike transportation travel
+mountains	e7ae	*updated* hills outdoors terrain geology adventure
+mouse	e33a	*updated* clicks input
+mouse-left-click	e334	*new* clicks input
+mouse-middle-click	e338	*new* clicks input
+mouse-right-click	e336	*new* clicks input
+mouse-scroll	e332	*new* clicks input
+mouse-simple	e644	clicks input
+music-note	e33c	songs audio playlist albums
+music-note-simple	e33e	songs audio playlist albums
+music-notes	e340	songs audio playlist albums
+music-notes-minus	ee0c	*new* songs audio playlist albums remove subtract
+music-notes-plus	eb7c	songs audio playlist albums add
+music-notes-simple	e342	songs audio playlist albums
+navigation-arrow	eade	location directions compass gps
+needle	e82e	sewing thread awl tailor
+network	edde	*new* internet ethernet lan
+network-slash	eddc	*new* internet ethernet lan error
+network-x	edda	*new* internet ethernet lan disabled
+newspaper	e344	reading writing journals periodicals
+newspaper-clipping	e346	*updated* reading writing journals periodicals
+not-equals	eda6	*new* ≠ equality equivalent equivalence mathematics arithmetic calculator
+not-member-of	edae	*new* ∉ is not element of set member mathematics arithmetic calculator
+not-subset-of	edb0	*new* ⊄ not subset of set member mathematics arithmetic calculator
+not-superset-of	edb2	*new* ⊉ not superset of set member mathematics arithmetic calculator
+notches	ed3a	textarea resize drag handle knurling
+note	e348	notes note-taking memorandum post-it reminders
+note-blank	e34a	notes note-taking memorandum post-it reminders
+note-pencil	e34c	notes note-taking memorandum post-it reminders
+notebook	e34e	notes note-taking memorandum journal diary logs logbook
+notepad	e63e	*updated* logs logbook notes note-taking memorandum journal diary
+notification	e6fa	badge pip
+notion-logo	e9a0	documentation productivity wiki logos
+nuclear-plant	ed7c	*new* renewable energy power electricity
+number-circle-eight	e352	8 round numbers numerals digits mathematics arithmetic calculator
+number-circle-five	e358	5 round numbers numerals digits mathematics arithmetic calculator
+number-circle-four	e35e	*updated* 4 round numbers numerals digits mathematics arithmetic calculator
+number-circle-nine	e364	9 round numbers numerals digits mathematics arithmetic calculator
+number-circle-one	e36a	1 round numbers numerals digits mathematics arithmetic calculator
+number-circle-seven	e370	7 round numbers numerals digits mathematics arithmetic calculator
+number-circle-six	e376	6 round numbers numerals digits mathematics arithmetic calculator
+number-circle-three	e37c	3 round numbers numerals digits mathematics arithmetic calculator
+number-circle-two	e382	2 round numbers numerals digits mathematics arithmetic calculator
+number-circle-zero	e388	0 round numbers numerals digits mathematics arithmetic calculator
+number-eight	e350	8 numbers numerals digits mathematics arithmetic calculator
+number-five	e356	5 numbers numerals digits mathematics arithmetic calculator
+number-four	e35c	*updated* 4 numbers numerals digits mathematics arithmetic calculator
+number-nine	e362	9 numbers numerals digits mathematics arithmetic calculator
+number-one	e368	1 numbers numerals digits mathematics arithmetic calculator
+number-seven	e36e	7 numbers numerals digits mathematics arithmetic calculator
+number-six	e374	6 numbers numerals digits mathematics arithmetic calculator
+number-square-eight	e354	8 numbers numerals digits mathematics arithmetic calculator
+number-square-five	e35a	5 numbers numerals digits mathematics arithmetic calculator
+number-square-four	e360	*updated* 4 numbers numerals digits mathematics arithmetic calculator
+number-square-nine	e366	9 numbers numerals digits mathematics arithmetic calculator
+number-square-one	e36c	1 numbers numerals digits mathematics arithmetic calculator
+number-square-seven	e372	7 numbers numerals digits mathematics arithmetic calculator
+number-square-six	e378	6 numbers numerals digits mathematics arithmetic calculator
+number-square-three	e37e	3 numbers numerals digits mathematics arithmetic calculator
+number-square-two	e384	2 numbers numerals digits mathematics arithmetic calculator
+number-square-zero	e38a	0 numbers numerals digits mathematics arithmetic calculator
+number-three	e37a	3 numbers numerals digits mathematics arithmetic calculator
+number-two	e380	2 numbers numerals digits mathematics arithmetic calculator
+number-zero	e386	0 numbers numerals digits mathematics arithmetic calculator
+numpad	e3c8	*new* dialer dialpad call-center telephone landline password passcode
+nut	e38c	bolts screws machinery tools hexagon
+ny-times-logo	e646	nyt new york times logos reading writing news newspaper
+octagon	e38e	8 shapes polygons
+office-chair	ea46	furniture seat
+onigiri	ee2c	*new* rice ball japanese food restaurant
+open-ai-logo	e7d2	*new* artificial intelligence ai chatgpt llm logos
+option	e8a8	keyboard shortcut modifier
+orange	ee40	*new* food fruit juice citrus groceries market
+orange-slice	ed36	food fruit juice citrus groceries market
+oven	ed8c	*new* stove stovetop food cooking cuisine kitchen
+package	e390	packages boxes delivery mail postal service bundles library libraries shipping
+paint-brush	e6f0	colors color picker arts
+paint-brush-broad	e590	fill colors color picker arts
+paint-brush-household	e6f2	colors color picker arts
+paint-bucket	e392	*updated* paintbucket colors color picker fill arts
+paint-roller	e6f4	colors color picker fill arts theme
+palette	e6c8	paint colors color picker arts
+panorama	eaa2	*new* image picture photography landscape 360
+pants	ec88	clothing clothes jeans
+paper-plane	e394	mail email send sent messages messaging toys games
+paper-plane-right	e396	mail email send sent messages messaging toys games
+paper-plane-tilt	e398	mail email send sent messages messaging toys games
+paperclip	e39a	attachments mail email office
+paperclip-horizontal	e592	attachments mail email office
+parachute	ea7c	skydiving safety
+paragraph	e960	pilcrow
+parallelogram	ecc6	shapes bandcamp logos
+park	ecb2	bench outdoors
+password	e752	security secured authentication authenticated login locked encrypted encryption
+path	e39c	transit travel trail gps navigation route destination vector
+patreon-logo	e98a	*updated* crowdfunding logos
+pause	e39e	music audio resume start stop
+pause-circle	e3a0	music audio resume start stop round
+paw-print	e648	pets pet store pet shop animals cat dog veterinarian
+paypal-logo	e98c	payments paying purchase logos
+peace	e3a2	love hippies peace sign symbols
+pen	e3aa	ink write writing editing sign signature
+pen-nib	e3ac	ink write writing editing sign signature fountain pen illustrator
+pen-nib-straight	e64a	ink write writing editing sign signature fountain pen illustrator
+pencil	e3ae	write writing editing sign signature
+pencil-circle	e3b0	write writing editing sign signature
+pencil-line	e3b2	write writing editing sign signature
+pencil-ruler	e906	*new* drawing drafting construction tools
+pencil-simple	e3b4	write writing editing sign signature
+pencil-simple-line	ebc6	write writing editing sign signature
+pencil-simple-slash	ecf6	read-only write writing editing
+pencil-slash	ecf8	read-only write writing editing
+pentagon	ec7e	*new* shapes polygons 5
+pentagram	ec5c	star wicca satan satanism religion spirituality evil magic
+pepper	e94a	food spicy chile vegetable
+percent	e3b6	% percentage percentile ratio delta mathematics arithmetic calculator
+person	e3a8	walking human woman man body transit transportation travel commuter user
+person-arms-spread	ecfe	accessibility vitruvian stretch sports
+person-simple	e72e	pedestrian walking human woman man body transit transportation travel commuter user exercise
+person-simple-bike	e734	pedestrian biking bicycle human woman man body sports exercise
+person-simple-circle	ee58	*new* human accessibility a11y vitruvius vitruvian
+person-simple-hike	ed54	*new* pedestrian climbing mountaineering bouldering
+person-simple-run	e730	pedestrian running human woman man body transit transportation travel commuter user exercise
+person-simple-ski	e71c	*new* sports skiing winter mountain
+person-simple-snowboard	e71e	*new* sports snowboarding winter mountain
+person-simple-swim	e736	*new* pedestrian swimming human woman man body sports exercise
+person-simple-tai-chi	ed5c	*new* mindfulness martial arts meditation sports exercise yoga
+person-simple-throw	e732	pedestrian tennis human woman man body sports exercise
+person-simple-walk	e73a	pedestrian walking human woman man body transit transportation travel commuter user exercise
+perspective	ebe6	3d skew warp trapezoid
+phone	e3b8	calls telephone landline talk
+phone-call	e3ba	calls calling ringing telephone landline talk
+phone-disconnect	e3bc	calls hang up disconnected telephone landline talk
+phone-incoming	e3be	calls calling telephone landline talk
+phone-list	e3cc	*new* calls call-center telephone landline talk
+phone-outgoing	e3c0	calls calling telephone landline talk
+phone-pause	e3ca	*new* calls hold call-center telephone landline talk
+phone-plus	ec56	calls telephone landline talk conference add
+phone-slash	e3c2	calls disabled disconnected telephone landline talk
+phone-transfer	e3c6	*new* calls call-center telephone landline talk
+phone-x	e3c4	calls missed errors telephone landline talk
+phosphor-logo	e3ce	logos
+pi	ec80	π symbol mathematics circle
+piano-keys	e9c8	music instrument keyboard
+picnic-table	ee26	*new* bench park outdoors
+picture-in-picture	e64c	pip pop-out minimize maximize
+piggy-bank	ea04	savings deposit money coins
+pill	e700	capsule medicine rx pharmacy pharmacist pharmaceuticals prescription drugs
+ping-pong	ea42	*new* sports paddle
+pint-glass	edd0	*new* water beverage drinks beverages food dining
+pinterest-logo	e64e	logos vision board mood board social media
+pinwheel	eb9c	toys whirligig
+pipe	ed86	*new* tube plumber plumbing construction
+pipe-wrench	ed88	*new* plumber plumbing tools construction
+pix-logo	ecc2	*new* payments paying purchase logos
+pizza	e796	fast food party places locations restaurants food dining
+placeholder	e650	empty notdef tofu rectangle slash missing
+planet	e652	saturn world globe astronomy space
+plant	ebae	sprout vegan farm farming garden gardening
+play	e3d0	music audio resume start
+play-circle	e3d2	music audio resume start round
+play-pause	e8be	music audio resume start stop
+playlist	e6aa	*updated* music audio queue
+plug	e946	outlet socket plugin integration
+plug-charging	eb5c	outlet socket plugin integration charge charging
+plugs	eb56	outlet socket plugin integration disconnected
+plugs-connected	eb5a	*updated* outlet socket plugin integration
+plus	e3d4	addition sum mathematics arithmetic calculator +
+plus-circle	e3d6	addition sum mathematics arithmetic calculator round +
+plus-minus	e3d8	plus or minus plus/minus add/subtract addition sum subtraction difference mathematics arithmetic calculator + - ±
+plus-square	ed4a	addition sum mathematics arithmetic calculator +
+poker-chip	e594	chips tokens cards gambling casino
+police-car	ec4a	*updated* vehicles cars automobiles law enforcement
+polygon	e6d0	shapes drawing
+popcorn	eb4e	food movies theater
+popsicle	ebbe	*new* ice cream dessert summer food
+potted-plant	ec22	sprout vegan garden gardening
+power	e3da	charged charger charging on off on/off switch power switch
+prescription	e7a2	rx medicine drugs pharmacy pharmacist pharmaceuticals doctor
+presentation	e654	whiteboard flipchart charts statistics analyze analysis meeting
+presentation-chart	e656	whiteboard flipchart graphs graphing charts statistics analyze analysis meeting
+printer	e3dc	printing
+prohibit	e3de	forbidden prohibited cancelled prevent stop do not enter
+prohibit-inset	e3e0	forbidden prohibited cancelled prevent stop do not enter
+projector-screen	e658	projection presentation slideshow movies charts statistics analyze analysis
+projector-screen-chart	e65a	projection presentation slideshow graphs graphing charts statistics analyze analysis
+pulse	e000	activity heartbeat medical ecg ekg vitals monitor medicine
+push-pin	e3e2	favorites favorited pushpin
+push-pin-simple	e65c	favorites favorited pushpin
+push-pin-simple-slash	e65e	favorites favorited pushpin disabled
+push-pin-slash	e3e4	favorites favorited pushpin disabled
+puzzle-piece	e596	board game element component extension plugin
+qr-code	e3e6	upc barcode products shopping scanner
+question	e3e8	information help support questions
+question-mark	e3e9	*new* ? information help support questions punctuation symbol
+queue	e6ac	*updated* music audio playlist
+quotes	e660	quoations quotation marks double-quotes writing books
+rabbit	eac2	*new* hare fast animal
+racquet	ee02	*new* sports tennis squash pickleball
+radical	e3ea	√ radix radicand square root squareroot mathematics arithmetic calculator
+radio	e77e	broadcast fm am xm transmitter receiver
+radio-button	eb08	input checkbox checked
+radioactive	e9dc	radiation danger warning nuclear atomic
+rainbow	e598	meteorology rainstorm arc pride lgbtq+ leprechaun
+rainbow-cloud	e59a	meteorology rainstorm cloudy partly cloudy partly sunny pride lgbtq+ leprechaun
+ranking	ed62	*new* medal rank leaderboard winner sports
+read-cv-logo	ed0c	resume jobs logos
+receipt	e3ec	purchase money clipping expense
+receipt-x	ed40	purchase money clipping expense cancel
+record	e3ee	music audio recording recorder voice memo
+rectangle	e3f0	4 shapes polygons box
+rectangle-dashed	e3f2	*new* 4 shapes polygons box missing
+recycle	e75a	recycling trash environmental green
+reddit-logo	e59c	logos subreddit snoo social media
+repeat	e3f6	music audio recycle
+repeat-once	e3f8	music audio recycle
+replit-logo	eb8a	*new* logos ide editor coding
+resize	ed6e	*new* maximize expand grow
+rewind	e6a8	music audio seek scrub scan skip back backwards reverse
+rewind-circle	e3fa	music audio seek scrub scan skip back backwards reverse
+road-horizon	e838	trip drive road travel transportation highway
+robot	e762	automaton artificial intelligence ai
+rocket	e3fc	spaceship launch deployment rocketship
+rocket-launch	e3fe	*updated* spaceship flying blastoff deployment rocketship
+rows	e5a2	2 shapes polygons box stack list table cards
+rows-plus-bottom	e59e	*new* 2 shapes polygons box stack list table cards prepend insert
+rows-plus-top	e5a0	*new* 2 shapes polygons box stack list table cards prepend insert
+rss	e400	radio broadcast web feed news aggregator
+rss-simple	e402	radio broadcast web feed news aggregator
+rug	ea1a	*updated* tapestry carpet
+ruler	e6b8	measure scale distance
+sailboat	e78a	*new* sailing ship vehicles transportation sports places locations
+scales	e750	measure balance law justice government
+scan	ebb6	upc barcode products shopping scanner
+scan-smiley	ebb4	*new* facial recognition face unlock scanner
+scissors	eae0	*updated* cut snip clipboard
+scooter	e820	vehicles transportation travel transit
+screencast	e404	apple airplay screencasting screen share television tv
+screwdriver	e86e	*new* tools construction flathead drill
+scribble	e806	*new* doodles squiggle drawing sign signature
+scribble-loop	e662	doodles drawing sign signature
+scroll	eb7a	*updated* parchment paper script spell fantasy
+seal	e604	badge verified verification shapes polygons circle-wavy
+seal-check	e606	badge verified verification shapes polygons circle-wavy
+seal-percent	e60a	*new* badge discount sale shapes polygons circle-wavy
+seal-question	e608	badge unverified verification shapes polygons circle-wavy
+seal-warning	e60c	badge unverified verification errors shapes polygons circle-wavy
+seat	eb8e	*new* chair car seat airplane seat transit transportation traveling
+seatbelt	edfe	*new* vehicles safety
+security-camera	eca4	*new* cctv surveillance video monitor motion detector safety
+selection	e69a	marquis select square dashed
+selection-all	e746	marquis select all
+selection-background	eaf8	marquis
+selection-foreground	eaf6	marquis
+selection-inverse	e744	marquis invert
+selection-plus	e69c	marquis add
+selection-slash	e69e	marquis unselect
+shapes	ec5e	geometry square circle triangle
+share	e406	send to export arrows
+share-fat	ed52	export send to
+share-network	e408	send to export
+shield	e40a	badge security secured defense defended authentication authenticated guarded locked encrypted encryption
+shield-check	e40c	badge security defense authentication authenticated guarded locked encrypted encryption
+shield-checkered	e708	badge security defense authentication authenticated guarded locked encrypted encryption
+shield-chevron	e40e	badge security defense authentication authenticated guarded locked encrypted encryption
+shield-plus	e706	badge security defense authentication authenticated guarded locked encrypted encryption
+shield-slash	e410	badge security unsecured defense undefended authentication unauthenticated unguarded unlocked unencrypted encryption disabled
+shield-star	ec34	badge security defense authentication authenticated guarded locked encrypted encryption
+shield-warning	e412	badge security unsecured defense undefended authentication unauthenticated unguarded unlocked unencrypted encryption errors
+shipping-container	e78c	*new* shipping transportation places locations
+shirt-folded	ea92	clothes clothing
+shooting-star	ecfa	wish comet meteor
+shopping-bag	e416	ecommerce market basket cart buying checkout places locations
+shopping-bag-open	e418	ecommerce market basket cart buying checkout places locations
+shopping-cart	e41e	ecommerce market basket buying groceries checkout places locations
+shopping-cart-simple	e420	ecommerce market basket buying groceries checkout places locations
+shovel	e9e6	*new* tools digging construction
+shower	e776	bath bathtub bathroom faucet
+shrimp	eab4	food seafood prawn
+shuffle	e422	music audio randomize crossed
+shuffle-angular	e424	music audio randomize crossed
+shuffle-simple	e426	music audio randomize crossed
+sidebar	eab6	left rail wireframe ui interface
+sidebar-simple	ec24	left rail wireframe ui interface
+sigma	eab8	σ symbol mathematics sum
+sign-in	e428	*updated* signin login log in enter
+sign-out	e42a	*updated* signout logout log out exit
+signature	ebac	*updated* sign autograph verify
+signpost	e89c	direction traffic road sign transit transportation
+sim-card	e664	*updated* cellular cellphone mobile
+siren	e9b8	alarm police lights warning
+sketch-logo	e42c	drawing art illustration ui interface prototype prototyping gemstone diamond
+skip-back	e5a4	music audio seek scrub scan back backwards reverse previous
+skip-back-circle	e42e	music audio seek scrub scan back backwards reverse previous
+skip-forward	e5a6	music audio seek scrub scan ahead next
+skip-forward-circle	e430	music audio seek scrub scan ahead next
+skull	e916	death dead kill
+skype-logo	e8dc	*new* chat video conference
+slack-logo	e5a8	logos messaging
+sliders	e432	music audio faders filters equalizer volume settings preferences
+sliders-horizontal	e434	music audio faders filters equalizer volume settings preferences
+slideshow	ed32	pictures images photography gallery carousel
+smiley	e436	face emoji happy grinning smiling
+smiley-angry	ec62	face emoji mad frown
+smiley-blank	e438	face emoji unimpressed no face
+smiley-meh	e43a	face emoji unimpressed neutral
+smiley-melting	ee56	*new* face emoji embarrassment sarcasm shame hot heat
+smiley-nervous	e43c	*updated* face emoji anxious uncomfortable uneasy queasy sick ill
+smiley-sad	e43e	face emoji unhappy frowning
+smiley-sticker	e440	face emoji happy grinning smiling
+smiley-wink	e666	face emoji winking flirting cute
+smiley-x-eyes	e442	face emoji dead killed unconscious
+snapchat-logo	e668	logos messaging social media
+sneaker	e80c	clothes clothing shoes trainers sports
+sneaker-move	ed60	*updated* clothes clothing shoes trainers sports
+snowflake	e5aa	meteorology snowy snowing snowstorm
+soccer-ball	e716	*updated* sports football mls
+sock	ecce	*new* clothes clothing
+solar-panel	ed7a	*new* renewable energy power electricity
+solar-roof	ed7b	*new* renewable energy power electricity
+sort-ascending	e444	*updated* sorted sorting increasing a to z arrows list
+sort-descending	e446	*updated* sorted sorting decreasing z to a arrows list
+soundcloud-logo	e8de	music social media logos
+spade	e448	spades suits cards gambling casino gaming
+sparkle	e6a2	star rate ratings favorites favorited
+speaker-hifi	ea08	music audio sound stereo
+speaker-high	e44a	*updated* music audio volume sound
+speaker-low	e44c	*updated* music audio volume sound
+speaker-none	e44e	*updated* music audio muted volume sound
+speaker-simple-high	e450	music audio volume sound
+speaker-simple-low	e452	music audio volume sound
+speaker-simple-none	e454	music audio muted volume sound
+speaker-simple-slash	e456	music audio muted volume sound disabled
+speaker-simple-x	e458	music audio muted volume sound disabled errors
+speaker-slash	e45a	*updated* music audio muted volume sound disabled
+speaker-x	e45c	*updated* music audio muted volume sound disabled errors
+speedometer	ee74	*new* gauge dashboard meter speed odometer performance
+sphere	ee66	*new* circle ball 3d mesh cad model
+spinner	e66a	loading loader waiting progress
+spinner-ball	ee28	*new* loading loader waiting progress
+spinner-gap	e66c	loading loader waiting progress
+spiral	e9fa	*updated* spin rotate dizzy
+split-horizontal	e872	resize columns
+split-vertical	e876	resize rows
+spotify-logo	e66e	music player streaming
+spray-bottle	e7e4	*new* cleaner cleaning
+square	e45e	4 shapes polygons box
+square-half	e462	4 shapes polygons box columns sidebar split vertical
+square-half-bottom	eb16	4 shapes polygons box columns sidebar split vertical
+square-logo	e690	squareup payment
+square-split-horizontal	e870	shapes polygons columns
+square-split-vertical	e874	shapes polygons rows
+squares-four	e464	4 shapes polygons apps applications grid table microsoft logos
+stack	e466	cards layers
+stack-minus	edf4	*new* cards layers remove delete
+stack-overflow-logo	eb78	logos code
+stack-plus	edf6	*new* cards layers add
+stack-simple	e468	cards layers
+stairs	e8ec	staircase steps escalator exit signs
+stamp	ea48	clone seal official
+standard-definition	ea90	*new* sd resolution video
+star	e46a	rate ratings favorites favorited
+star-and-crescent	ecf4	islam muslim moon religion worship symbol
+star-four	e6a4	rate ratings favorites favorited
+star-half	e70a	rate ratings
+star-of-david	e89e	judaism jewish hexagram religion worship symbol
+steam-logo	ead4	*new* gaming games
+steering-wheel	e9ac	cars vehicles automobiles driving
+steps	ecbe	stairs staircase exit signs
+stethoscope	e7ea	hospital medical medicine injury safety emergency doctor heart
+sticker	e5ac	stickers sticker pack labels
+stool	ea44	chair seat furniture
+stop	e46c	music audio
+stop-circle	e46e	music audio round
+storefront	e470	shops shopping markets stores buildings places locations
+strategy	ea3a	sports strategem plan tic-tac-toe
+stripe-logo	e698	payment
+student	e73e	pupil graduate classroom teacher education school college university
+subset-of	edc0	*new* ⊆ subset of set member mathematics arithmetic calculator
+subset-proper-of	edb6	*new* ⊂ proper subset of set member mathematics arithmetic calculator
+subtitles	e1a8	subtitles television tv transcribed transcription accessibility a11y
+subtitles-slash	e1a6	*new* subtitles television tv transcribed transcription accessibility a11y disabled
+subtract	ebd6	boolean intersection combine split merge union
+subtract-square	ebd4	boolean intersection combine split merge union
+subway	e498	*new* vehicles underground train tunnel metro light rail public transit transportation commuter traveling places locations
+suitcase	e5ae	briefcase valise baggage folders portfolio
+suitcase-rolling	e9b0	suitcase luggage travel transportation
+suitcase-simple	e5b0	briefcase valise baggage folders portfolio
+sun	e472	day daytime daylight clear sunny sunshine light mode brightness lighten brighten
+sun-dim	e474	day daytime daylight clear sunny sunshine light mode brightness darken
+sun-horizon	e5b6	day daytime daylight clear sunny sunshine sunrise sunset
+sunglasses	e816	vision sun spectacles
+superset-of	edb8	*new* ⊇ superset of set member mathematics arithmetic calculator
+superset-proper-of	edb4	*new* ⊃ proper superset of set member mathematics arithmetic calculator
+swap	e83c	layers replace exchange reverse
+swatches	e5b8	colors color picker samples pantone
+swimming-pool	ecb6	swim sports exercise olympics aquatics
+sword	e5ba	weapon knife dagger gladius video games rpg gaming war
+synagogue	ecec	jewish judaism temple religion worship
+syringe	e968	needle hypodermic vaccine medicine doctor shot hospital
+t-shirt	e670	clothes clothing
+table	e476	tables tabular speadsheets excel grid form
+tabs	e778	*updated* browser window folders files
+tag	e478	tags hashtag labels sale sell price discount
+tag-chevron	e672	tags hashtag labels sale
+tag-simple	e47a	tags hashtag labels sale sell price discount
+target	e47c	bullseye radar archery accuracy precision
+taxi	e902	*updated* vehicles cars automobiles livery limousine uber
+tea-bag	e8e6	*new* drinks beverages sachet caffeine places locations bars restaurants food dining
+telegram-logo	e5bc	logos messages messaging
+television	e754	screen tv displays
+television-simple	eae6	*updated* screen tv displays
+tennis-ball	e720	sports mlb
+tent	e8ba	camping outdoors tarp
+terminal	e47e	command line cli bash shell caret console
+terminal-window	eae8	command line cli bash shell caret console
+test-tube	e7a0	science chemistry experiment vial
+text-a-underline	ed34	typography typeface print font underscore emphasis
+text-aa	e6ee	typography typeface print font
+text-align-center	e480	*updated* typography print font alignment centered
+text-align-justify	e482	*updated* typography print font alignment justified
+text-align-left	e484	*updated* typography print font alignment flush left
+text-align-right	e486	*updated* typography print font alignment flush right
+text-b	e5be	typography typeface print font bold boldface emphasis
+text-bolder	e5be	
+text-columns	ec96	*updated* typography print font alignment article
+text-h	e6ba	heading typography print
+text-h-five	e6c4	heading h5 typography print
+text-h-four	e6c2	*updated* heading h4 typography print
+text-h-one	e6bc	heading h1 typography print
+text-h-six	e6c6	heading h6 typography print
+text-h-three	e6c0	heading h3 typography print
+text-h-two	e6be	heading h2 typography print
+text-indent	ea1e	*updated* alignment tab menu
+text-italic	e5c0	typography typeface print font slant oblique stress emphasis calligraphy
+text-outdent	ea1c	*updated* alignment tab unindent dedent menu
+text-strikethrough	e5c2	typography typeface print font struck remove delete change
+text-subscript	ec98	*new* typography font formatting mathematics power exponent calculator
+text-superscript	ec9a	*new* typography font formatting mathematics calculator
+text-t	e48a	typography typeface print font
+text-t-slash	e488	*new* typography typeface print font formatting clear
+text-underline	e5c4	typography typeface print font underscore emphasis
+textbox	eb0a	input cursor field
+thermometer	e5c6	meteorology temperature degrees ° celcius centigrade kelvin fahrenheit hot warm cold
+thermometer-cold	e5c8	meteorology temperature degrees ° celcius centigrade kelvin fahrenheit
+thermometer-hot	e5ca	meteorology temperature degrees ° celcius centigrade kelvin fahrenheit warm
+thermometer-simple	e5cc	meteorology temperature degrees ° celcius centigrade kelvin fahrenheit hot warm cold
+threads-logo	ed9e	*new* meta instagram social media
+three-d	ea5a	*new* 3d cad model
+thumbs-down	e48c	dislike hate emoji no
+thumbs-up	e48e	like love favorited favorites emoji yes
+ticket	e490	ticketstub movie ticket entry admissions events
+tidal-logo	ed1c	music logos
+tiktok-logo	eaf2	logos social media
+tilde	eda8	*new* ~ ∼ proportional comparison mathematics arithmetic calculator
+timer	e492	clock alarm schedule events stopwatch sports
+tip-jar	e7e2	*new* give deposit donation savings money
+tipi	ed30	teepee lodge tent outdoors camping tarp
+tire	edd2	*new* wheel vehicles transportation
+toggle-left	e674	switch controls settings preferences
+toggle-right	e676	switch controls settings preferences
+toilet	e79a	bathroom restroom lavatory water closet
+toilet-paper	e79c	bathroom restroom lavatory water closet
+toolbox	eca0	tools carpentry construction
+tooth	e9cc	teeth dentistry medical medicine doctor cavity
+tornado	e88c	*new* meteorology twister storm wind disaster
+tote	e494	suitcases valises baggage tote-bag portfolios
+tote-simple	e678	suitcases valises baggage tote-bag portfolios
+towel	ede6	*new* clothing linen hotel beach pool swimming shower bath
+tractor	ec6e	*new* vehicles farmer field farming agriculture
+trademark	e9f0	tm ® ™ intellectual property
+trademark-registered	e3f4	® ™ intellectual property
+traffic-cone	e9a8	pylon safety transit transportation
+traffic-sign	e67a	road signs transit transportation
+traffic-signal	e9aa	stop light safety transit transportation
+train	e496	vehicles subway light rail public transit transportation commuter traveling places locations
+train-regional	e49e	vehicles subway railroad public transit transportation commuter freight shipping traveling places locations
+train-simple	e4a0	vehicles subway light rail public transit transportation commuter traveling places locations
+tram	e9ec	vehicles subway railroad public transit transportation commuter light rail shipping traveling places locations
+translate	e4a2	translation languages internationalization i18n speech
+trash	e4a6	garbage remove delete destroy recycle recycling
+trash-simple	e4a8	garbage remove delete destroy recycle recycling
+tray	e4aa	inbox mailbox bin
+tray-arrow-down	e010	inbox saved saving archived archiving archival downloaded downloading
+tray-arrow-up	ee52	*new* outbox archival unarchive uploaded uploading
+treasure-chest	ede2	*new* loot lootbox inventory rewards gaming pirate
+tree	e6da	plants branches leaves green environmental
+tree-evergreen	e6dc	plants branches leaves pine conifer green environmental
+tree-palm	e91a	tropical beach plants branches leaves green environmental
+tree-structure	e67c	data structures family tree genealogy hierarchy taxonomy charts flowchart
+tree-view	ee48	*new* hierarchy
+trend-down	e4ac	graphs graphing charts statistics analyze analysis decrease arrows
+trend-up	e4ae	graphs graphing charts statistics analyze analysis increase arrows
+triangle	e4b0	3 shapes polygons
+triangle-dashed	e4b2	*new* 3 shapes polygons missing
+trolley	e5b2	*new* airport briefcase valise baggage
+trolley-suitcase	e5b4	*new* airport briefcase valise baggage
+trophy	e67e	ribbons medals winning victory awards prize
+truck	e4b4	trucks cars vehicles automobile shipping delivery
+truck-trailer	e4b6	*new* vehicles automobile shipping tractor semi
+tumblr-logo	e8d4	*new* social media logos
+twitch-logo	e5ce	logos streaming livestream gaming video games social media
+twitter-logo	e4ba	logos social media tweets birds
+umbrella	e684	raining rainy insurance
+umbrella-simple	e686	raining rainy insurance
+union	edbe	*new* ∪ union set member mathematics arithmetic calculator
+unite	e87e	*updated* round join union merge combine intersecting intersection
+unite-square	e878	join union merge combine intersecting intersection
+upload	e4be	saved saving archived archiving archival uploaded uploading hard drive disk
+upload-simple	e4c0	*updated* saved saving archived archiving archival uploaded uploading hard drive disk
+usb	e956	serial port plug peripheral device
+user	e4c2	person users profile account contact login
+user-check	eafa	*new* person users profile account contact login verified
+user-circle	e4c4	person users profile account contact login
+user-circle-check	ec38	*new* person users profile account contact login verified
+user-circle-dashed	ec36	*new* person users profile account contact login pending missing removed
+user-circle-gear	e4c6	person users profile account contact settings preferences
+user-circle-minus	e4c8	person users profile account contact delete remove -
+user-circle-plus	e4ca	person users profile account contact add create +
+user-focus	e6fc	identification biometrics facial recognition profile person account autofocus
+user-gear	e4cc	person users profile account contact settings preferences
+user-list	e73c	person users profiles accounts members address book
+user-minus	e4ce	person users profile account contact delete remove -
+user-plus	e4d0	person users profile account contact add create +
+user-rectangle	e4d2	person users profile account contact login
+user-sound	eca8	*new* person users profile speech speaking voice
+user-square	e4d4	person users profile account contact login
+user-switch	e756	person users profile account login logout signin signout settings preferences
+users	e4d6	user group team people profiles accounts contacts
+users-four	e68c	user group team department community people profiles accounts contacts
+users-three	e68e	user group team community people profiles accounts contacts
+van	e826	westfalia microbus vanagon cars vehicles automobile transit transportation traveling
+vault	e76e	safe bank security secured authentication authenticated locked encrypted encryption
+vector-three	ee62	*new* 3d xyz cartesian coordinates plane volume dimensions mathematics
+vector-two	ee64	*new* 2d xy cartesian coordinates plane dimensions mathematics
+vibrate	e4d8	audio volume viration ringer calls silent silenced
+video	e740	training course education tutorial
+video-camera	e4da	videography films movies recording
+video-camera-slash	e4dc	videography films movies recording disabled
+video-conference	edce	*new* video call zoom skype discord facetime meeting
+vignette	eba2	photography darkroom movie analog
+vinyl-record	ecac	recording audio album music ep lp
+virtual-reality	e7b8	virtual reality vr headset metaverse
+virus	e7d6	germs disease illness
+visor	ee2a	*new* goggles vision
+voicemail	e4de	phonecalls missed recording telephone landline
+volleyball	e726	sports
+wall	e688	firewall security secured blocks bricks
+wallet	e68a	money payment paying purchase
+warehouse	ecd4	storage industry manufacture buildings places locations
+warning	e4e0	alert danger dangerous caution errors
+warning-circle	e4e2	alert danger dangerous caution errors round
+warning-diamond	e7fc	alert danger dangerous caution errors
+warning-octagon	e4e4	alert danger dangerous caution errors 8 eight
+washing-machine	ede8	*new* clothing laundry cleaning
+watch	e4e6	times timer alarm schedule events clock wristwatch wearable
+wave-sawtooth	ea9c	synth synthesizer sound audio music waveform
+wave-sine	ea9a	synth synthesizer sound audio music waveform
+wave-square	ea9e	synth synthesizer sound audio music waveform
+wave-triangle	eaa0	synth synthesizer sound audio music waveform
+waveform	e802	*updated* audio sound spectrum spectrograph music
+waveform-slash	e800	*new* audio sound spectrum spectrograph music
+waves	e6de	ocean tides surf
+webcam	e9b2	camera video conference
+webcam-slash	ecdc	camera video conference
+webhooks-logo	ecae	api
+wechat-logo	e8d2	weixin logos
+whatsapp-logo	e5d0	logos messages messaging
+wheelchair	e4e8	handicapped medical disabled differently abled accessible accessibility a11y
+wheelchair-motion	e89a	handicapped medical disabled differently abled accessible accessibility a11y
+wifi-high	e4ea	wireless internet network connection connectivity
+wifi-low	e4ec	wireless internet network connection connectivity
+wifi-medium	e4ee	wireless internet network connection connectivity
+wifi-none	e4f0	wireless internet network connection connectivity
+wifi-slash	e4f2	wireless internet network connection connectivity disabled disconnected
+wifi-x	e4f4	wireless internet network connection connectivity disconnected errors
+wind	e5d2	meteorology windy stormy blustery gusty air
+windmill	e9f8	*new* turbine energy renewable sustainability countryside landscape green power buildings
+windows-logo	e692	microsoft computers
+wine	e6b2	drinks beverages vineyard places locations bars restaurants food dining
+wrench	e5d4	settings setup preferences tools machinery mechanical repairs
+x	e4f6	× closed cancelled dismissed times multiply mulitplication product mathematics arithmetic calculator
+x-circle	e4f8	closed cancelled dismissed round
+x-logo	e4bc	*new* twitter logos social media tweets
+x-square	e4fa	closed cancelled dismissed
+yarn	ed9a	*new* knitting sewing
+yin-yang	e92a	symbol good evil black white
+youtube-logo	e4fc	logos google videos movies social media

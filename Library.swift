@@ -1,0 +1,130 @@
+// Channels from the Apple Music library: one channel per playlist (smart ones too), grouped by the Music folder it
+// sits in. Read through Apple's iTunesLibrary framework (read-only; no scripting of Music, no library XML needed).
+import AVFoundation
+import Foundation
+import ImageIO
+import iTunesLibrary
+
+struct Track {
+    let url: URL
+    let seconds: Double
+    let title: String, artist: String
+    let gain: Float              // Sound Check level from Music, as a sample multiplier
+    let art: () -> CGImage?      // embedded or library artwork, loaded only when the song comes up
+}
+
+struct Channel {
+    let name: String, slug: String, group: String
+    let tracks: [Track]
+}
+
+func slug(_ name: String) -> String {
+    let s = name.lowercased().folding(options: .diacriticInsensitive, locale: nil)
+        .replacingOccurrences(of: "[^a-z0-9]+", with: "-", options: .regularExpression)
+        .trimmingCharacters(in: CharacterSet(charactersIn: "-"))
+    return s.isEmpty ? "playlist" : s
+}
+
+/// Same order for the same playlist every time (and on every Mac), so the "radio" is where the clock says it is.
+func stableShuffle<T>(_ a: [T], seed name: String) -> [T] {
+    var h: UInt64 = 0xcbf29ce484222325
+    for b in name.utf8 { h = (h ^ UInt64(b)) &* 0x100000001b3 }  // FNV-1a
+    var out = a
+    func next() -> UInt64 {  // SplitMix64
+        h &+= 0x9E3779B97F4A7C15
+        var z = h
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+    if out.count > 1 { for i in stride(from: out.count - 1, to: 0, by: -1) { out.swapAt(i, Int(next() % UInt64(i + 1))) } }
+    return out
+}
+
+let radioEpoch = 1_700_000_000.0  // fixed start of "radio time"; position = seconds since this, looped over the playlist
+
+/// (track index, seconds into it) where the radio is at this moment.
+func position(_ tracks: [Track], now: Double) -> (Int, Double) {
+    let total = tracks.reduce(0) { $0 + $1.seconds }
+    guard total > 0 else { return (0, 0) }
+    var pos = (now - radioEpoch).truncatingRemainder(dividingBy: total)
+    for (i, t) in tracks.enumerated() {
+        if pos < t.seconds { return (i, pos) }
+        pos -= t.seconds
+    }
+    return (0, 0)
+}
+
+/// Music's Sound Check value (iTunNORM energy, 1000 = no change) to a gain, limited to -12...+6 dB
+func soundCheckGain(_ energy: Int) -> Float {
+    guard energy > 0 else { return 1 }
+    let db = min(6, max(-12, -10 * log10(Double(energy) / 1000)))
+    return Float(pow(10, db / 20))
+}
+
+func image(_ data: Data?) -> CGImage? {
+    guard let d = data, let src = CGImageSourceCreateWithData(d as CFData, nil) else { return nil }
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)
+}
+
+/// a "cover.jpg", "folder.jpg", "... Front.jpg" next to the song, for files without embedded art
+func folderCover(_ url: URL) -> CGImage? {
+    let dir = url.deletingLastPathComponent()
+    guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { return nil }
+    let pick = names.filter { n in
+        let l = n.lowercased()
+        return [".jpg", ".jpeg", ".png"].contains { l.hasSuffix($0) } && !n.hasPrefix("._") && !l.contains("back")
+            && ["front", "cover", "folder"].contains { l.contains($0) }
+    }.sorted().first
+    guard let p = pick, let src = CGImageSourceCreateWithURL(dir.appendingPathComponent(p) as CFURL, nil) else { return nil }
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)
+}
+
+/// artwork stored in the file itself (for files Music has no artwork for)
+func embeddedCover(_ url: URL) -> CGImage? {
+    let items = AVURLAsset(url: url).commonMetadata
+    return image(AVMetadataItem.metadataItems(from: items, filteredByIdentifier: .commonIdentifierArtwork).first?.dataValue)
+}
+
+/// Every playlist with songs that are files on this Mac. Skipped: built-in lists, folders, the whole library,
+/// cloud-only songs and DRM songs (Apple Music subscription downloads can't be decoded by other apps).
+func readLibrary() throws -> [Channel] {
+    let lib = try ITLibrary(apiVersion: "1.0")
+    let folders = Dictionary(lib.allPlaylists.filter { $0.kind == .folder }.map { ($0.persistentID, $0.name) }, uniquingKeysWith: { a, _ in a })
+    var out: [Channel] = [], used = Set<String>()
+    // sorted by persistentID so which of two same-named playlists gets "-2" never changes (settings are kept by slug)
+    for p in lib.allPlaylists.sorted(by: { $0.persistentID.uint64Value < $1.persistentID.uint64Value }) where p.distinguishedKind == .kindNone && !p.isPrimary && p.kind != .folder && p.isVisible {
+        let tracks: [Track] = p.items.compactMap { item in
+            guard let url = item.location, url.isFileURL, !item.isDRMProtected, item.totalTime > 0,
+                  [.kindSong, .kindMusicVideo].contains(item.mediaKind) else { return nil }
+            return Track(url: url, seconds: Double(item.totalTime) / 1000, title: item.title, artist: item.artist?.name ?? "",
+                         gain: soundCheckGain(item.volumeNormalizationEnergy),
+                         art: { image(item.hasArtworkAvailable ? item.artwork?.imageData : nil) ?? embeddedCover(url) ?? folderCover(url) })
+        }
+        guard !tracks.isEmpty else { continue }
+        var s = slug(p.name), n = 2
+        while used.contains(s) { s = slug(p.name) + "-\(n)"; n += 1 }  // two playlists with the same name both get a channel
+        used.insert(s)
+        out.append(Channel(name: p.name, slug: s, group: p.parentID.flatMap { folders[$0] } ?? "", tracks: stableShuffle(tracks, seed: p.name)))
+    }
+    return out
+}
+
+/// Developer test without a Music library: TELLYFM_FOLDER=<dir>, each subfolder of audio files is one channel.
+func readFolder(_ dir: String) -> [Channel] {
+    let fm = FileManager.default, root = URL(fileURLWithPath: dir)
+    let subs = ((try? fm.contentsOfDirectory(atPath: dir)) ?? []).sorted().map { root.appendingPathComponent($0) }
+        .filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true }
+    return subs.compactMap { sub in
+        let files = ((try? fm.contentsOfDirectory(atPath: sub.path)) ?? []).sorted()
+            .filter { ["mp3", "m4a", "aac", "wav", "aiff", "flac"].contains(($0 as NSString).pathExtension.lowercased()) }
+        let tracks = files.map { f -> Track in
+            let url = sub.appendingPathComponent(f), asset = AVURLAsset(url: url)
+            func meta(_ id: AVMetadataIdentifier) -> String? { AVMetadataItem.metadataItems(from: asset.commonMetadata, filteredByIdentifier: id).first?.stringValue }
+            return Track(url: url, seconds: asset.duration.seconds, title: meta(.commonIdentifierTitle) ?? (f as NSString).deletingPathExtension,
+                         artist: meta(.commonIdentifierArtist) ?? "", gain: 1, art: { embeddedCover(url) ?? folderCover(url) })
+        }
+        // dev: a folder named "Group - Name" stands for playlist Name inside Music folder Group
+        let parts = sub.lastPathComponent.components(separatedBy: " - "), name = parts.last!, group = parts.count > 1 ? parts[0] : ""
+        return tracks.isEmpty ? nil : Channel(name: name, slug: slug(name), group: group, tracks: tracks)
+    }
+}

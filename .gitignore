@@ -1,0 +1,4 @@
+dist/
+*.icns.tmp
+.DS_Store
+graphify-out/

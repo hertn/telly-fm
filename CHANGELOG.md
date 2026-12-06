@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.0 (2026-12-06)
+
+First release.
+
+- **Every Apple Music playlist is a live TV channel.** One M3U link for any IPTV app, with channel numbers, logos and a TV guide. Playlists in a Music folder become one category. Smart playlists work too.
+- **Live like radio.** Each channel runs on the clock: tune in and it's mid-song, the same song for everyone in the house. Gapless, at Sound Check levels.
+- **Four looks:** Cover Stack, Centered, Side by Side, and Your Video (a video of your own loops behind the songs, with a now-playing strip that flips to the next song). Channel name, progress bar, up next and cover-coloured background can each be turned off. Set a look for all channels or per channel.
+- **Settings with a live sketch of the TV screen** for every option.
+- **Channels:** drag them into your own order, or sort by name or by number of songs, grouped by Music folder or not. Move folders too, fold them open and shut, hide channels from the TV.
+- **Logos like real channels:** a see-through logo with an icon in a warm colour over the channel name, picked from the playlist name. Pick another icon from 1,500 (with search), change its colour, or use your own PNG or SVG.
+- **Sound quality:** 320, 256 (default) or 192 kbps AAC.
+- **Light on the Mac:** about 3 to 6% of one CPU core per watched channel on a Mac mini M4, about 8% with a video. Nothing runs while nobody watches.
+- **Keeps the Mac awake** while someone watches (the screen can still turn off), and a TV tuning in wakes a sleeping Mac.
+- **Checks for updates** on GitHub at launch and once a day, or by hand.
+- Universal app for Apple Silicon and Intel, macOS 12 or later.
