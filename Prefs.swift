@@ -38,6 +38,7 @@ struct ChannelPrefs: Codable, Equatable {
     var video: String?          // file path, for .video
     var logo: String?           // nil = automatic, "icon:<id>" = a chosen icon, "file" = the user's picture (logoFile)
     var colour: String?         // logo colour "#RRGGBB", nil = automatic
+    var channelName: Bool?      // show the channel name on this channel; nil = the default (Style.channelName)
 }
 
 struct Settings: Codable, Equatable {
@@ -72,6 +73,15 @@ struct Settings: Codable, Equatable {
     }
 }
 
+extension Settings {
+    /// the shared text options, with channel `slug`'s own channel-name choice applied
+    func style(for slug: String) -> Style {
+        var st = style
+        if let n = channels[slug]?.channelName { st.channelName = n }
+        return st
+    }
+}
+
 final class Prefs {
     static let shared = Prefs()
     private let lock = NSLock(), key = "settings"
@@ -90,13 +100,13 @@ final class Prefs {
 
     /// what channel `slug` shows: its layout (video only with a readable file) and the shared text options
     func look(for slug: String) -> (look: Look, video: URL?, style: Style) {
-        let s = settings, c = s.channels[slug]
+        let s = settings, c = s.channels[slug], style = s.style(for: slug)
         let look = c?.look ?? s.style.look
         if look == .video {
-            if let p = c?.video, FileManager.default.isReadableFile(atPath: p) { return (.video, URL(fileURLWithPath: p), s.style) }
-            return (s.style.look == .video ? .stack : s.style.look, nil, s.style)  // no video picked (yet): fall back
+            if let p = c?.video, FileManager.default.isReadableFile(atPath: p) { return (.video, URL(fileURLWithPath: p), style) }
+            return (s.style.look == .video ? .stack : s.style.look, nil, style)  // no video picked (yet): fall back
         }
-        return (look, nil, s.style)
+        return (look, nil, style)
     }
 }
 

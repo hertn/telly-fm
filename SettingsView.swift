@@ -83,12 +83,22 @@ final class SettingsModel: ObservableObject {
     /// the look channel `slug` uses (its own, or the default)
     func lookOf(_ slug: String) -> Look { s.channels[slug]?.look ?? s.style.look }
 
-    func look(_ slug: String) -> Binding<String> {
-        Binding(get: { self.s.channels[slug]?.look?.rawValue ?? "" }, set: { v in
+    /// the Look picker: layouts only ("" = default). While the channel plays its own video it shows the layout it goes back to
+    func layout(_ slug: String) -> Binding<String> {
+        Binding(get: { let l = self.s.channels[slug]?.look; return l == nil || l == .video ? "" : l!.rawValue },
+                set: { v in self.s.channels[slug, default: ChannelPrefs()].look = Look(rawValue: v) })
+    }
+    /// the Your video switch; the file is picked with its own button. Off goes back to the default look, keeping the file.
+    /// On without a file shows the default look until one is chosen (Prefs.look falls back)
+    func videoOn(_ slug: String) -> Binding<Bool> {
+        Binding(get: { self.s.channels[slug]?.look == .video },
+                set: { on in self.s.channels[slug, default: ChannelPrefs()].look = on ? .video : nil })
+    }
+    /// the channel name switch: set to the same as the default = follow the default again
+    func channelName(_ slug: String) -> Binding<Bool> {
+        Binding(get: { self.s.style(for: slug).channelName }, set: { v in
             var cp = self.s.channels[slug] ?? ChannelPrefs()
-            cp.look = Look(rawValue: v)
-            if cp.look == .video && cp.video == nil { cp.video = self.chooseVideo() }
-            if cp.look == .video && cp.video == nil { cp.look = nil }   // file picker cancelled
+            cp.channelName = v == self.s.style.channelName ? nil : v
             self.s.channels[slug] = cp
         })
     }
@@ -660,40 +670,43 @@ struct ChannelsPane: View {
     }
 
     func detail(_ c: Channel) -> some View {
-        HStack(alignment: .top, spacing: 20) {
-            VStack(alignment: .leading, spacing: 18) {
-                Text(c.name).font(.title2.weight(.semibold)).lineLimit(1)
-                VStack(alignment: .leading, spacing: 8) {
-                    Heading("Look")
-                    Picker("Look", selection: m.look(c.slug)) {
-                        Text("Default (\(m.s.style.look.title))").tag("")
-                        Divider()
-                        ForEach(Look.allCases) { Text($0 == .video ? "Your Video…" : $0.title).tag($0.rawValue) }
-                    }.labelsHidden().frame(width: 180)
-                    if m.s.channels[c.slug]?.look == .video, let v = m.s.channels[c.slug]?.video {
-                        HStack(spacing: 6) {
-                            Image(systemName: "film").foregroundColor(.secondary)
-                            Text((v as NSString).lastPathComponent).lineLimit(1).truncationMode(.middle).frame(maxWidth: 120, alignment: .leading)
-                            Button("Choose…") { m.chooseVideo(for: c.slug) }
-                        }
-                    }
+        let video = m.s.channels[c.slug]?.look == .video, file = m.s.channels[c.slug]?.video
+        return VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 12) {
+                LogoTile(m: m, c: c)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(c.name).font(.title2.weight(.semibold)).lineLimit(1)
+                    Text((m.s.hidden.contains(c.slug) ? "Not on the TV" : "Channel \(number(c.slug))") + " · \(c.tracks.count) song\(c.tracks.count == 1 ? "" : "s")"
+                         + (c.group.isEmpty ? "" : " · \(c.group)"))
+                        .font(.callout).foregroundColor(.secondary).lineLimit(1)
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    Heading("Logo")
-                    LogoPicker(m: m, c: c)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Heading("On the TV")
-                    Toggle("Show this channel", isOn: m.onTV(c.slug))
-                    Text("\(c.tracks.count) songs" + (c.group.isEmpty ? "" : " · \(c.group) category")).font(.caption).foregroundColor(.secondary)
-                    Text("Drag channels to change their order and numbers on the TV. Sorted by \(m.s.sort.title)" + (m.s.byFolder ? ", grouped by folder." : ".")).font(.caption).foregroundColor(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 12)
+                TVMock(look: m.lookOf(c.slug), style: m.s.style(for: c.slug), hue: hue(c.name))
+                    .frame(width: 128)
+                    .opacity(m.s.hidden.contains(c.slug) ? 0.4 : 1)
+            }
+            Group_("On the TV") {
+                FormRow("Show on TV", nil) { Toggle("Show on TV", isOn: m.onTV(c.slug)).toggleStyle(.switch).controlSize(.mini).labelsHidden() }
+                FormRow("Channel name", "Shows the channel's name in the top corner.") {
+                    Toggle("Channel name", isOn: m.channelName(c.slug)).toggleStyle(.switch).controlSize(.mini).labelsHidden()
                 }
             }
-            .frame(width: 180, alignment: .leading)
-            PreviewColumn(mock: TVMock(look: m.lookOf(c.slug), style: m.s.style, hue: hue(c.name)),
-                          caption: m.lookOf(c.slug) == .video ? "Your video plays behind the songs." : " ", width: 196)
-                .opacity(m.s.hidden.contains(c.slug) ? 0.4 : 1)
+            Group_("Appearance") {
+                FormRow("Look", nil) {
+                    Picker("Look", selection: m.layout(c.slug)) {
+                        Text("Default (\(m.s.style.look == .video ? Look.stack.title : m.s.style.look.title))").tag("")
+                        Divider()
+                        ForEach(Look.allCases.filter { $0 != .video }) { Text($0.title).tag($0.rawValue) }
+                    }.labelsHidden().frame(width: 170).disabled(video)
+                }
+                FormRow("Your video", video ? (file as NSString?)?.lastPathComponent ?? "Choose a video file to play." : "Plays a video of your own behind the songs.") {
+                    HStack(spacing: 8) {
+                        Button("Choose…") { m.chooseVideo(for: c.slug) }.controlSize(.small).disabled(!video)
+                        Toggle("Your video", isOn: m.videoOn(c.slug)).toggleStyle(.switch).controlSize(.mini).labelsHidden()
+                    }
+                }
+                FormRow("Logo", nil) { LogoPicker(m: m, c: c) }
+            }
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -707,7 +720,19 @@ struct ChannelsPane: View {
     }
 }
 
-/// the channel's logo as the TV gets it (on a dark box, like IPTV apps show logos), and a menu to change it
+/// the channel's logo on a dark tile, as IPTV apps show it
+struct LogoTile: View {
+    @ObservedObject var m: SettingsModel
+    let c: Channel
+    var body: some View {
+        Group { if let l = m.logo(c) { Image(nsImage: l).resizable().interpolation(.high).frame(width: 40, height: 40) } }
+            .frame(width: 52, height: 52)
+            .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color(white: 0.16)))
+            .accessibilityLabel("Channel logo")
+    }
+}
+
+/// the controls that change a channel's logo: colour, and a popover of icons (or the user's own picture)
 struct LogoPicker: View {
     @ObservedObject var m: SettingsModel
     let c: Channel
@@ -718,25 +743,15 @@ struct LogoPicker: View {
     static let width: CGFloat = 9 * 36 + 8 * 4 + 28
 
     var body: some View {
-        HStack(spacing: 10) {
-            Group {
-                if let l = m.logo(c) { Image(nsImage: l).resizable().interpolation(.high).frame(width: 46, height: 46) }
-            }
-            .frame(width: 58, height: 58)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color(white: 0.16)))
-            .accessibilityLabel("Channel logo")
-            VStack(alignment: .leading, spacing: 6) {
-                Button("Change…") { query = ""; open = true }
-                    .popover(isPresented: $open, arrowEdge: .trailing) { picker }
-                if m.s.channels[c.slug]?.logo != "file" {
-                    HStack(spacing: 6) {
-                        ColorPicker("Colour", selection: m.colour(c), supportsOpacity: false).labelsHidden()
-                        if m.s.channels[c.slug]?.colour != nil {
-                            Button("Reset") { m.s.channels[c.slug]?.colour = nil }.buttonStyle(.link).font(.caption)
-                        }
-                    }
+        HStack(spacing: 8) {
+            if m.s.channels[c.slug]?.logo != "file" {
+                if m.s.channels[c.slug]?.colour != nil {
+                    Button("Reset") { m.s.channels[c.slug]?.colour = nil }.buttonStyle(.link).font(.caption)
                 }
+                ColorPicker("Colour", selection: m.colour(c), supportsOpacity: false).labelsHidden()
             }
+            Button("Change…") { query = ""; open = true }.controlSize(.small)
+                .popover(isPresented: $open, arrowEdge: .trailing) { picker }
         }
     }
 

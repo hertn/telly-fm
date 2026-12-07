@@ -129,6 +129,12 @@ func selftest() {
     }
     precondition(allIcons.count > 1000 && searchIcons("guitar").first?.id == "guitar" && searchIcons("christmas").first?.id == "tree-evergreen")
     precondition(hexString(hexColour("#D9725F")!) == "#D9725F" && hexColour("red") == nil)
+    // per-channel channel name: nil follows the default, true/false overrides it; old settings without the key still load
+    var st = Settings(); st.channels["a"] = ChannelPrefs(channelName: false); st.channels["b"] = ChannelPrefs(channelName: true)
+    precondition(st.style(for: "a").channelName == false && st.style(for: "c").channelName == true)
+    st.style.channelName = false
+    precondition(st.style(for: "b").channelName == true && st.style(for: "c").channelName == false)
+    precondition((try? JSONDecoder().decode(ChannelPrefs.self, from: Data(#"{"look":"side"}"#.utf8)))?.channelName == nil)
     // channel order: the user's order first, new channels after in the default order
     let mk = { (n: String, g: String) in Channel(name: n, slug: slug(n), group: g, tracks: []) }
     let list = [mk("Rock", ""), mk("80s", ""), mk("Xmas", "Holidays"), mk("Jazz", "")]

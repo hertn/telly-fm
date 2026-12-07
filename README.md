@@ -49,7 +49,7 @@ Telly FM sits in your Mac's menu bar and turns every playlist in the Music app i
 - **Every playlist is a channel.** Smart playlists too. Playlists in a Music folder show up as one category on the TV.
 - **Live, like radio.** A channel only runs while someone watches. It starts within a few seconds, from the spot the clock says it is at, so everyone in the house hears the same song.
 - **Gapless.** Songs follow each other with no pause, at an even volume (Music's Sound Check levels).
-- **Four looks.** Cover Stack, Centered, Side by Side, or your own video, set for all channels or channel by channel. Turn the channel name, progress bar, up next and the cover-coloured background on or off.
+- **Four looks.** Cover Stack, Centered, Side by Side, or your own video, set for all channels or channel by channel. Turn the channel name, progress bar, up next and the cover-coloured background on or off, and show or hide the channel name per channel.
 - **See it before the TV does.** Settings shows a sketch of the TV screen that follows every change.
 - **Your channels, your list.** Drag channels into the order you like or sort them by name or size (the TV numbers them that way), hide playlists you don't want on the TV, even out song volumes, pick the sound quality (320, 256 or 192 kbps), and choose whether the Mac stays awake while someone watches.
 - **Logos and a TV guide.** Each channel gets a logo like a real channel's (an icon picked from the playlist name, in a warm colour, over the name) and fills the TV guide, so it looks at home next to regular channels. Search all 1,500 Phosphor icons, change the colour, or use your own PNG (or SVG on macOS 13 and later) in **Settings › Channels**.

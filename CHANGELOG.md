@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1 (2026-12-07)
+
+- **Channel name per channel.** Each channel has its own Channel name switch, so you can hide the name on some channels and keep it on others. A channel whose switch matches the main one keeps following the main switch.
+- **Tidier Channels settings.** The channel's logo, number and song count sit at the top with a small sketch of its TV screen. Below are two groups in the System Settings style: On the TV (Show on TV, Channel name) and Appearance (Look, Your video, Logo).
+- **Your video is its own switch.** Look now lists only the layouts. Turn on Your video, then pick the file with Choose…. Turning it off goes back to the default look and keeps the file for next time.
+
 ## 1.0.2 (2026-12-06)
 
 - Smoother backgrounds: the cover-coloured gradient no longer shows colour bands or steps on dark, tinted covers.
