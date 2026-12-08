@@ -99,7 +99,9 @@ final class Stream: NSObject, AVAssetWriterDelegate {
     func assetWriter(_ writer: AVAssetWriter, didOutputSegmentData data: Data, segmentType: AVAssetSegmentType, segmentReport: AVAssetSegmentReport?) {
         lock.lock(); defer { lock.unlock() }
         if segmentType == .initialization { initSegment = data; return }
-        let secs = segmentReport?.trackReports.map { $0.duration.seconds }.max() ?? segmentSeconds
+        // the video track: audio cuts at AAC frames (0.981/1.003 s), so taking the longest track overstated every
+        // segment by 0.26% and players drifted ~9 s an hour off the real stream until they stalled (2026-12-08)
+        let secs = segmentReport?.trackReports.first { $0.mediaType == .video }?.duration.seconds ?? segmentSeconds
         segments.append((nextN, secs, data)); nextN += 1
         Stream.numberLock.lock(); Stream.lastN[slug] = nextN; Stream.numberLock.unlock()
         if segments.count > windowSegments { segments.removeFirst(segments.count - windowSegments) }

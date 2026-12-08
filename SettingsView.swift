@@ -868,7 +868,6 @@ let repoURL = URL(string: "https://github.com/hertn/telly-fm")!
 /// the app's name, version, links and support, in the same grouped rows as General
 struct AboutPane: View {
     let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
-    let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -876,7 +875,7 @@ struct AboutPane: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Telly FM").font(.title2.weight(.semibold))
-                    Text("Version \(version)" + (build.isEmpty || build == version ? "" : " (\(build))")).foregroundColor(.secondary).textSelection(.enabled)
+                    Text("Version \(version)").foregroundColor(.secondary).textSelection(.enabled)
                     Text("Your Apple Music playlists, live on your TV like radio stations.").font(.caption).foregroundColor(.secondary)
                 }
                 Spacer()

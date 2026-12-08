@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-08)
+
+- **No more lag after an hour.** The stream told the TV each second of audio was slightly longer than it really was. Over an hour or more the TV fell out of step and kept stalling until you changed channel. Long listening now stays smooth.
+- About shows just the version number.
+
 ## 1.1 (2026-12-07)
 
 - **Channel name per channel.** Each channel has its own Channel name switch, so you can hide the name on some channels and keep it on others. A channel whose switch matches the main one keeps following the main switch.
