@@ -2,7 +2,7 @@
 
 <h1 align="center">Telly FM</h1>
 
-<p align="center"><b>Turn your Apple Music playlists into radio stations on your TV.</b><br>Local song files only: Apple Music subscription songs can't play.</p>
+<p align="center"><b>A Mac app that turns your Apple Music playlists into radio stations on any TV.</b><br>Local song files only: Apple Music subscription songs can't play.</p>
 
 <p align="center">
   <a href="https://github.com/hertn/telly-fm/releases/latest"><img src="https://img.shields.io/github/v/release/hertn/telly-fm?style=flat&amp;labelColor=15181e" alt="Latest release"></a>
