@@ -10,12 +10,34 @@ struct Track {
     let seconds: Double
     let title: String, artist: String
     let gain: Float              // Sound Check level from Music, as a sample multiplier
+    var added: Date? = nil       // when it was added to Music (recent songs come up more often)
     let art: () -> CGImage?      // embedded or library artwork, loaded only when the song comes up
 }
 
 struct Channel {
     let name: String, slug: String, group: String
-    let tracks: [Track]
+    let tracks: [Track]          // each song once
+    let order: [Track]           // what the radio plays, looped on the clock (recent songs more than once)
+    init(name: String, slug: String, group: String, tracks: [Track], order: [Track]? = nil) {
+        self.name = name; self.slug = slug; self.group = group; self.tracks = tracks; self.order = order ?? tracks
+    }
+}
+
+let recentDays = 5.0, recentBoost = 4   // songs added in the last 5 days come up 4 times as often
+
+/// The whole playlist shuffled afresh each day (same order on every Mac that day). Songs added to Music in the last
+/// `recentDays` days are also mixed into each of the other `recentBoost - 1` stretches of the loop, so they play
+/// `recentBoost` times per loop, spread out, until they are no longer new.
+func radioOrder(_ tracks: [Track], seed: String, now: Date = Date()) -> [Track] {
+    let day = "\(seed) \(Int(now.timeIntervalSince1970 / 86400))"
+    let base = stableShuffle(tracks, seed: day)
+    let new = tracks.filter { ($0.added ?? .distantPast) > now.addingTimeInterval(-recentDays * 86400) }
+    guard !new.isEmpty, new.count < tracks.count else { return base }  // nothing new, or everything is
+    var out = Array(base[0..<base.count / recentBoost])
+    for c in 1..<recentBoost {
+        out += stableShuffle(Array(base[c * base.count / recentBoost..<(c + 1) * base.count / recentBoost]) + new, seed: "\(day) \(c)")
+    }
+    return out
 }
 
 func slug(_ name: String) -> String {
@@ -97,14 +119,14 @@ func readLibrary() throws -> [Channel] {
             guard let url = item.location, url.isFileURL, !item.isDRMProtected, item.totalTime > 0,
                   [.kindSong, .kindMusicVideo].contains(item.mediaKind) else { return nil }
             return Track(url: url, seconds: Double(item.totalTime) / 1000, title: item.title, artist: item.artist?.name ?? "",
-                         gain: soundCheckGain(item.volumeNormalizationEnergy),
+                         gain: soundCheckGain(item.volumeNormalizationEnergy), added: item.addedDate,
                          art: { image(item.hasArtworkAvailable ? item.artwork?.imageData : nil) ?? embeddedCover(url) ?? folderCover(url) })
         }
         guard !tracks.isEmpty else { continue }
         var s = slug(p.name), n = 2
         while used.contains(s) { s = slug(p.name) + "-\(n)"; n += 1 }  // two playlists with the same name both get a channel
         used.insert(s)
-        out.append(Channel(name: p.name, slug: s, group: p.parentID.flatMap { folders[$0] } ?? "", tracks: stableShuffle(tracks, seed: p.name)))
+        out.append(Channel(name: p.name, slug: s, group: p.parentID.flatMap { folders[$0] } ?? "", tracks: tracks, order: radioOrder(tracks, seed: p.name)))
     }
     return out
 }
@@ -121,10 +143,11 @@ func readFolder(_ dir: String) -> [Channel] {
             let url = sub.appendingPathComponent(f), asset = AVURLAsset(url: url)
             func meta(_ id: AVMetadataIdentifier) -> String? { AVMetadataItem.metadataItems(from: asset.commonMetadata, filteredByIdentifier: id).first?.stringValue }
             return Track(url: url, seconds: asset.duration.seconds, title: meta(.commonIdentifierTitle) ?? (f as NSString).deletingPathExtension,
-                         artist: meta(.commonIdentifierArtist) ?? "", gain: 1, art: { embeddedCover(url) ?? folderCover(url) })
+                         artist: meta(.commonIdentifierArtist) ?? "", gain: 1,
+                         added: try? url.resourceValues(forKeys: [.creationDateKey]).creationDate, art: { embeddedCover(url) ?? folderCover(url) })
         }
         // dev: a folder named "Group - Name" stands for playlist Name inside Music folder Group
         let parts = sub.lastPathComponent.components(separatedBy: " - "), name = parts.last!, group = parts.count > 1 ? parts[0] : ""
-        return tracks.isEmpty ? nil : Channel(name: name, slug: slug(name), group: group, tracks: tracks)
+        return tracks.isEmpty ? nil : Channel(name: name, slug: slug(name), group: group, tracks: tracks, order: radioOrder(tracks, seed: name))
     }
 }

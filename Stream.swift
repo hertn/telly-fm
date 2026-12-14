@@ -9,8 +9,15 @@ import UniformTypeIdentifiers
 let sampleRate = 48000
 let chunk = sampleRate / fps          // audio frames per video frame (40 ms)
 let segmentSeconds = 1.0              // short: a TV can start after 2 s of video
-let windowSegments = 48               // ~48 s kept for players
-let aheadSeconds = 16.0               // encoded ahead of real time; also the head start a new listener gets
+// 3 min listed: a TV that loses time (Wi-Fi hiccups, a slow wake) fell out of the old 48 s window and failed with a
+// 404 or BehindLiveWindow every ~10 min (2026-12-12); ~0.5 MB a segment at 4 Mbit/s = ~100 MB per running channel
+let windowSegments = 180
+let keepAfterListed = 30              // still served this long after leaving the playlist, for a player on an older copy
+// Small on purpose: what the TV has buffered is what Skip Song can't take back. 2026-12-14: was 16 s lead + TV
+// 24 s behind the newest segment, so a skip took ~24 s.
+let aheadSeconds = 3.0                // encoded ahead of real time; also the head start a new listener gets
+let tvStart = 6.0                     // EXT-X-START: players start (and keep, live speed control) this far behind the newest segment
+let tvDelay = tvStart + 0.5           // encoded to heard on the TV, about
 let idleStop = 90.0
 let debugTiming = ProcessInfo.processInfo.environment["TELLYFM_DEBUG"] != nil
 
@@ -65,6 +72,10 @@ final class Stream: NSObject, AVAssetWriterDelegate {
     private static var lastN: [String: Int] = [:]
     private static let numberLock = NSLock()
     private var playing: Track?
+    private var skipAsked = false
+    /// seconds each channel was moved ahead by Skip Song, so a restarted stream stays past the skipped songs
+    /// (kept across restarts and updates, or a restart would bring the skipped song back)
+    private static var shift = UserDefaults.standard.dictionary(forKey: "skipShift") as? [String: Double] ?? [:]
     var onStop: (() -> Void)?
 
     init(_ channel: Channel, latest: @escaping () -> Channel?) {
@@ -86,6 +97,12 @@ final class Stream: NSObject, AVAssetWriterDelegate {
     /// though it keeps running `idleStop` seconds in case someone flips back
     var watched: Bool { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(lastSeen) < 8 }
     var nowPlaying: Track? { lock.lock(); defer { lock.unlock() }; return playing }
+    /// jump to the next song (heard on the TV after its few seconds of buffer)
+    func skip() { lock.lock(); skipAsked = true; lock.unlock() }
+    private var radioNow: Double {
+        Stream.numberLock.lock(); defer { Stream.numberLock.unlock() }
+        return Date().timeIntervalSince1970 + (Stream.shift[slug] ?? 0)
+    }
     private var idle: Bool {  // once idle, stays stopped: touch() can't revive a stream that is shutting down
         lock.lock(); defer { lock.unlock() }
         if Date().timeIntervalSince(lastSeen) > idleStop { stopped = true }
@@ -104,14 +121,14 @@ final class Stream: NSObject, AVAssetWriterDelegate {
         let secs = segmentReport?.trackReports.first { $0.mediaType == .video }?.duration.seconds ?? segmentSeconds
         segments.append((nextN, secs, data)); nextN += 1
         Stream.numberLock.lock(); Stream.lastN[slug] = nextN; Stream.numberLock.unlock()
-        if segments.count > windowSegments { segments.removeFirst(segments.count - windowSegments) }
+        if segments.count > windowSegments + keepAfterListed { segments.removeFirst(segments.count - windowSegments - keepAfterListed) }
     }
 
     /// the live media playlist, or nil until there is enough to start on (2 segments)
     func playlist() -> String? {
         lock.lock(); defer { lock.unlock() }
         guard initSegment != nil, segments.count >= 2 else { return nil }
-        return mediaPlaylist(segments.map { ($0.n, $0.seconds) })
+        return mediaPlaylist(segments.suffix(windowSegments).map { ($0.n, $0.seconds) })
     }
     func initData() -> Data? { lock.lock(); defer { lock.unlock() }; return initSegment }
     func segment(_ n: Int) -> Data? { lock.lock(); defer { lock.unlock() }; return segments.first { $0.n == n }?.data }
@@ -158,8 +175,8 @@ final class Stream: NSObject, AVAssetWriterDelegate {
         defer { w.cancelWriting() }
         guard let pool = adaptor.pixelBufferPool, let fmt = pcmFormat() else { return }
 
-        var tracks = channel.tracks
-        var (i, offset) = position(tracks, now: Date().timeIntervalSince1970)
+        var tracks = channel.order
+        var (i, offset) = position(tracks, now: radioNow)
         var src: AudioSource?, screen: Screen!, songPos = 0.0, failures = 0, silent = 0  // silent: songs in a row that gave no audio
         var video: VideoLoop?
         let started = Date()
@@ -190,10 +207,10 @@ final class Stream: NSObject, AVAssetWriterDelegate {
             lock.lock(); playing = t; lock.unlock()
         }
         func nextSong() {
-            if let ch = latest(), ch.tracks.count > 0, ch.tracks.map(\.url) != tracks.map(\.url) {
+            if let ch = latest(), ch.order.count > 0, ch.order.map(\.url) != tracks.map(\.url) {
                 // playlist changed in Music: take the new list at this song change, its song from the top
-                lock.lock(); channel = ch; lock.unlock(); tracks = ch.tracks
-                open(position(tracks, now: Date().timeIntervalSince1970).0, 0)
+                lock.lock(); channel = ch; lock.unlock(); tracks = ch.order
+                open(position(tracks, now: radioNow).0, 0)
             } else { open(i + 1, 0) }
         }
         open(i, offset)
@@ -206,6 +223,15 @@ final class Stream: NSObject, AVAssetWriterDelegate {
         // each step in its own autorelease pool: this thread has none, and frames/buffers would pile up (GBs)
         while !idle, autoreleasepool(invoking: { () -> Bool in
             let d0 = Date()
+            lock.lock(); let skipNow = skipAsked; skipAsked = false; lock.unlock()
+            // the TV hears our audio `tvDelay` s after we encode it: in a song's first seconds it is still on the
+            // one before, which ends by itself, so the skip is dropped then instead of skipping two
+            if skipNow && songPos > tvDelay {
+                Stream.numberLock.lock(); Stream.shift[slug, default: 0] += tracks[i].seconds - songPos
+                UserDefaults.standard.set(Stream.shift, forKey: "skipShift"); Stream.numberLock.unlock()
+                log("\(channel.name): skipped \(tracks[i].title)")
+                nextSong()
+            }
             guard let px = screen.render(pos: songPos, pool: pool) else { log("\(channel.name): no picture"); return false }
             var filled = 0
             while filled < chunk {
@@ -269,7 +295,7 @@ final class Stream: NSObject, AVAssetWriterDelegate {
 /// hiccup doesn't empty their buffer (Music Radio lesson).
 func mediaPlaylist(_ segs: [(n: Int, seconds: Double)]) -> String {
     let target = max(Int(segmentSeconds), segs.map { Int($0.seconds.rounded()) }.max() ?? 0)
-    var out = ["#EXTM3U", "#EXT-X-VERSION:7", "#EXT-X-TARGETDURATION:\(target)", "#EXT-X-START:TIME-OFFSET=-24",
+    var out = ["#EXTM3U", "#EXT-X-VERSION:7", "#EXT-X-TARGETDURATION:\(target)", "#EXT-X-START:TIME-OFFSET=-\(Int(tvStart))",
                "#EXT-X-MEDIA-SEQUENCE:\(segs.first?.n ?? 0)", "#EXT-X-MAP:URI=\"init.mp4\""]
     for s in segs { out += [String(format: "#EXTINF:%.3f,", s.seconds), "\(s.n).m4s"] }
     return out.joined(separator: "\n") + "\n"

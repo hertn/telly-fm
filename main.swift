@@ -21,6 +21,10 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         server.start(first: UInt16(clamping: ProcessInfo.processInfo.environment["TELLYFM_PORT"].flatMap(Int.init) ?? Prefs.shared.settings.port))
         updater.start()
         DistributedNotificationCenter.default().addObserver(self, selector: #selector(settings), name: showNote, object: nil)
+        // same skip from outside the menu (scripts, Shortcuts): object = channel slug
+        DistributedNotificationCenter.default().addObserver(forName: Notification.Name("com.hertn.tellyfm.skip"), object: nil, queue: nil) { [radio] n in
+            if let slug = n.object as? String { radio.skip(slug) }
+        }
         DispatchQueue.global().async { [radio] in
             while true { radio.reload(); Thread.sleep(forTimeInterval: 3600) }  // pick up playlist changes made in Music
         }
@@ -48,6 +52,9 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for p in playing {
             let song = p.track.map { $0.artist.isEmpty ? $0.title : "\($0.title) — \($0.artist)" } ?? "starting"
             menu.addItem(disabled("▶︎ \(p.channel): \(song)"))
+            let k = menu.addItem(withTitle: playing.count == 1 ? "Skip Song" : "Skip Song on \(p.channel)", action: #selector(skip(_:)), keyEquivalent: "")
+            k.target = self; k.representedObject = p.slug
+            k.image = NSImage(systemSymbolName: "forward.fill", accessibilityDescription: nil)
         }
         menu.addItem(.separator())
         let r = menu.addItem(withTitle: radio.reloading ? "Reading Playlists…" : "Reload Playlists", action: radio.reloading ? nil : #selector(reload), keyEquivalent: "r")
@@ -70,6 +77,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return m
     }()
     @objc func settings() { SettingsWindow.show(settingsModel) }
+    @objc func skip(_ sender: NSMenuItem) { if let slug = sender.representedObject as? String { radio.skip(slug) } }
     @objc func reload() { DispatchQueue.global().async { [radio] in radio.reload() } }
 }
 
@@ -117,6 +125,13 @@ func selftest() {
     precondition(s1 == s2 && s1 != Array(0..<50) && s1.sorted() == Array(0..<50))
     precondition(slug("Rock & Roll!") == "rock-roll" && slug("Pühi") == "puhi" && slug("★") == "playlist")
     precondition(abs(soundCheckGain(1000) - 1) < 0.001 && soundCheckGain(0) == 1 && soundCheckGain(10) < 2.01)
+    let now = Date(), songs = (0..<100).map { n -> Track in var x = t("\(n)", 1); x.added = now.addingTimeInterval(n < 5 ? -86400 : -30 * 86400); return x }
+    let o = radioOrder(songs, seed: "xmas", now: now)
+    precondition(o.count == 100 + 5 * (recentBoost - 1) && Set(o.map(\.url)).count == 100)
+    precondition(o.filter { $0.title == "2" }.count == recentBoost && o.filter { $0.title == "50" }.count == 1)
+    precondition(radioOrder(songs, seed: "xmas", now: now).map(\.url) == o.map(\.url))
+    precondition(radioOrder(songs, seed: "xmas", now: now.addingTimeInterval(86400)).map(\.url) != o.map(\.url))
+    precondition(radioOrder(songs, seed: "xmas", now: now.addingTimeInterval(10 * 86400)).count == 100)
     let ch = Channel(name: "X & Y", slug: "x-y", group: "", tracks: tracks)
     let g = epg([ch])
     precondition(g.components(separatedBy: "<programme").count == 33 && g.contains("X &amp; Y Radio"))

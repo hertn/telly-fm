@@ -24,10 +24,11 @@ final class Radio {
         let s = Prefs.shared.settings
         return ordered(Array(channels.values), s.order, sort: s.sort, byFolder: s.byFolder, folders: s.folderOrder)
     }
-    var playing: [(channel: String, track: Track?)] {
+    var playing: [(slug: String, channel: String, track: Track?)] {
         lock.lock(); defer { lock.unlock() }
-        return streams.values.filter(\.watched).map { ($0.channelName, $0.nowPlaying) }.sorted { $0.channel < $1.channel }
+        return streams.values.filter(\.watched).map { ($0.slug, $0.channelName, $0.nowPlaying) }.sorted { $0.channel < $1.channel }
     }
+    func skip(_ slug: String) { lock.lock(); let s = streams[slug]; lock.unlock(); s?.skip() }
 
     func reload() {
         lock.lock()
