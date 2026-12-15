@@ -132,6 +132,10 @@ func selftest() {
     precondition(radioOrder(songs, seed: "xmas", now: now).map(\.url) == o.map(\.url))
     precondition(radioOrder(songs, seed: "xmas", now: now.addingTimeInterval(86400)).map(\.url) != o.map(\.url))
     precondition(radioOrder(songs, seed: "xmas", now: now.addingTimeInterval(10 * 86400)).count == 100)
+    // smart shuffle: 10 songs by one artist in 100 never sit closer than 5 apart, nothing lost
+    let mix = (0..<100).map { n -> Track in var x = t("\(n)", 1); x = Track(url: x.url, seconds: 1, title: "\(n)", artist: n < 10 ? "Handel" : "a\(n)", gain: 1, art: { nil }); return x }
+    let sp = spread(stableShuffle(mix, seed: "s"), seed: "s"), hp = sp.indices.filter { sp[$0].artist == "Handel" }
+    precondition(Set(sp.map(\.url)).count == 100 && zip(hp.dropFirst(), hp).allSatisfy { $0 - $1 >= 5 })
     let ch = Channel(name: "X & Y", slug: "x-y", group: "", tracks: tracks)
     let g = epg([ch])
     precondition(g.components(separatedBy: "<programme").count == 33 && g.contains("X &amp; Y Radio"))

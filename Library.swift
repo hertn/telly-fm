@@ -11,6 +11,7 @@ struct Track {
     let title: String, artist: String
     let gain: Float              // Sound Check level from Music, as a sample multiplier
     var added: Date? = nil       // when it was added to Music (recent songs come up more often)
+    var album: String = ""       // only to keep songs from one album apart
     let art: () -> CGImage?      // embedded or library artwork, loaded only when the song comes up
 }
 
@@ -32,10 +33,71 @@ func radioOrder(_ tracks: [Track], seed: String, now: Date = Date()) -> [Track] 
     let day = "\(seed) \(Int(now.timeIntervalSince1970 / 86400))"
     let base = stableShuffle(tracks, seed: day)
     let new = tracks.filter { ($0.added ?? .distantPast) > now.addingTimeInterval(-recentDays * 86400) }
-    guard !new.isEmpty, new.count < tracks.count else { return base }  // nothing new, or everything is
+    guard !new.isEmpty, new.count < tracks.count else { return spread(base, seed: day) }  // nothing new, or everything is
     var out = Array(base[0..<base.count / recentBoost])
     for c in 1..<recentBoost {
         out += stableShuffle(Array(base[c * base.count / recentBoost..<(c + 1) * base.count / recentBoost]) + new, seed: "\(day) \(c)")
+    }
+    return spread(out, seed: day)
+}
+
+/// Smart shuffle: keeps songs by one artist, from one album, or with the same title (covers) apart. Each artist's
+/// songs get evenly spaced slots over the loop (57 Handel songs in 614 = one in ~11) with a random start and a bit of
+/// jitter, its albums taking turns; then, at every step, the song that breaks the artist/album/title gaps least is
+/// taken from the next `window` songs, which mostly spreads the covers of one song.
+func spread(_ list: [Track], seed: String, window: Int = 12) -> [Track] {
+    func norm(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
+    func who(_ s: String) -> String {  // "Michael Bublé feat. X", "Meie Mees koos Y" -> the main artist
+        var a = s.lowercased()
+        for cut in [" feat", " ft.", " featuring ", " with ", " koos ", " & ", " and his ", " and the "] { if let r = a.range(of: cut) { a = String(a[..<r.lowerBound]) } }
+        return norm(a)
+    }
+    let rnd = seededRandom(seed)
+    func unit() -> Double { Double(rnd() >> 11) / Double(1 << 53) }
+    /// evenly spaced slot in 0..<1 for each member of each group, groups keep the order they come in
+    func slots(_ items: [Int], group: (Int) -> String) -> [Int: Double] {
+        var groups: [String: [Int]] = [:], out: [Int: Double] = [:]
+        for i in items { groups[group(i), default: []].append(i) }
+        for key in groups.keys.sorted() {
+            let g = groups[key]!, m = Double(g.count), start = unit()
+            for (k, i) in g.enumerated() { out[i] = (Double(k) + start + (unit() - 0.5) * 0.4) / m }
+        }
+        return out
+    }
+    let artist = list.map { who($0.artist) }, album = list.map { norm($0.album) }
+    var byArtist: [String: [Int]] = [:]
+    for i in list.indices { byArtist[artist[i], default: []].append(i) }
+    var pos: [Int: Double] = [:]
+    for g in byArtist.values {  // albums of one artist take turns, then the artist's songs spread over the loop
+        let inner = slots(g, group: { album[$0] }), ordered = g.sorted { inner[$0]! < inner[$1]! }
+        for (k, i) in ordered.enumerated() { pos[i] = Double(k) }
+    }
+    let spot = slots(list.indices.sorted { pos[$0]! < pos[$1]! }, group: { artist[$0] })
+    let first = list.indices.sorted { spot[$0]! < spot[$1]! }
+
+    let keys = list.indices.map { i -> [String] in
+        [artist[i].isEmpty ? "" : "artist " + artist[i], album[i].isEmpty ? "" : "album " + album[i] + " " + artist[i],
+         "title " + norm(list[i].title)].filter { !$0.isEmpty && $0 != "title " }
+    }
+    var count: [String: Int] = [:]
+    for k in keys { for x in k { count[x, default: 0] += 1 } }
+    let n = Double(list.count)
+    var rest = first, last: [String: Int] = [:], out: [Track] = []
+    out.reserveCapacity(list.count)
+    for p in 0..<list.count {
+        var best = 0, bestCost = Double.infinity
+        for j in 0..<min(window, rest.count) {
+            var cost = Double(j) * 0.01  // ties: keep the planned order
+            for x in keys[rest[j]] {
+                guard let l = last[x] else { continue }
+                let want = 0.7 * n / Double(count[x]!), gap = Double(p - l)
+                if gap < want { cost += (want - gap) / want }
+            }
+            if cost < bestCost { best = j; bestCost = cost }
+        }
+        let i = rest.remove(at: best)
+        for x in keys[i] { last[x] = p }
+        out.append(list[i])
     }
     return out
 }
@@ -49,17 +111,22 @@ func slug(_ name: String) -> String {
 
 /// Same order for the same playlist every time (and on every Mac), so the "radio" is where the clock says it is.
 func stableShuffle<T>(_ a: [T], seed name: String) -> [T] {
-    var h: UInt64 = 0xcbf29ce484222325
-    for b in name.utf8 { h = (h ^ UInt64(b)) &* 0x100000001b3 }  // FNV-1a
     var out = a
-    func next() -> UInt64 {  // SplitMix64
+    let next = seededRandom(name)
+    if out.count > 1 { for i in stride(from: out.count - 1, to: 0, by: -1) { out.swapAt(i, Int(next() % UInt64(i + 1))) } }
+    return out
+}
+
+/// Same numbers for the same seed on every run and every Mac: FNV-1a of the seed into SplitMix64.
+func seededRandom(_ seed: String) -> () -> UInt64 {
+    var h: UInt64 = 0xcbf29ce484222325
+    for b in seed.utf8 { h = (h ^ UInt64(b)) &* 0x100000001b3 }
+    return {
         h &+= 0x9E3779B97F4A7C15
         var z = h
         z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
         return z ^ (z >> 31)
     }
-    if out.count > 1 { for i in stride(from: out.count - 1, to: 0, by: -1) { out.swapAt(i, Int(next() % UInt64(i + 1))) } }
-    return out
 }
 
 let radioEpoch = 1_700_000_000.0  // fixed start of "radio time"; position = seconds since this, looped over the playlist
@@ -119,7 +186,7 @@ func readLibrary() throws -> [Channel] {
             guard let url = item.location, url.isFileURL, !item.isDRMProtected, item.totalTime > 0,
                   [.kindSong, .kindMusicVideo].contains(item.mediaKind) else { return nil }
             return Track(url: url, seconds: Double(item.totalTime) / 1000, title: item.title, artist: item.artist?.name ?? "",
-                         gain: soundCheckGain(item.volumeNormalizationEnergy), added: item.addedDate,
+                         gain: soundCheckGain(item.volumeNormalizationEnergy), added: item.addedDate, album: item.album.title ?? "",
                          art: { image(item.hasArtworkAvailable ? item.artwork?.imageData : nil) ?? embeddedCover(url) ?? folderCover(url) })
         }
         guard !tracks.isEmpty else { continue }
@@ -144,7 +211,8 @@ func readFolder(_ dir: String) -> [Channel] {
             func meta(_ id: AVMetadataIdentifier) -> String? { AVMetadataItem.metadataItems(from: asset.commonMetadata, filteredByIdentifier: id).first?.stringValue }
             return Track(url: url, seconds: asset.duration.seconds, title: meta(.commonIdentifierTitle) ?? (f as NSString).deletingPathExtension,
                          artist: meta(.commonIdentifierArtist) ?? "", gain: 1,
-                         added: try? url.resourceValues(forKeys: [.creationDateKey]).creationDate, art: { embeddedCover(url) ?? folderCover(url) })
+                         added: try? url.resourceValues(forKeys: [.creationDateKey]).creationDate,
+                         album: meta(.commonIdentifierAlbumName) ?? "", art: { embeddedCover(url) ?? folderCover(url) })
         }
         // dev: a folder named "Group - Name" stands for playlist Name inside Music folder Group
         let parts = sub.lastPathComponent.components(separatedBy: " - "), name = parts.last!, group = parts.count > 1 ? parts[0] : ""
