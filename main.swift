@@ -6,7 +6,7 @@ import SwiftUI
 
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let radio = Radio()
-    lazy var server = Server { [radio] path, host in radio.handle(path, host: host) }
+    lazy var server = Server { [radio] path, host, client in radio.handle(path, host: host, client: client) }
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let menu = NSMenu()
 
@@ -136,6 +136,11 @@ func selftest() {
     let mix = (0..<100).map { n -> Track in var x = t("\(n)", 1); x = Track(url: x.url, seconds: 1, title: "\(n)", artist: n < 10 ? "Handel" : "a\(n)", gain: 1, art: { nil }); return x }
     let sp = spread(stableShuffle(mix, seed: "s"), seed: "s"), hp = sp.indices.filter { sp[$0].artist == "Handel" }
     precondition(Set(sp.map(\.url)).count == 100 && zip(hp.dropFirst(), hp).allSatisfy { $0 - $1 >= 5 })
+    // covers under other titles count as one song; recording notes in brackets do not
+    precondition(songNames("Sleep in Heavenly Peace (Silent Night)").contains("silent night")
+        && songNames("Silent Night, Holy Night").contains("silent night")
+        && !songNames("Silent Night (live) (remastered 2024)").contains("live")
+        && songNames("Silent Night (live) (remastered 2024)").contains("silent night"))
     let ch = Channel(name: "X & Y", slug: "x-y", group: "", tracks: tracks)
     let g = epg([ch])
     precondition(g.components(separatedBy: "<programme").count == 33 && g.contains("X &amp; Y Radio"))

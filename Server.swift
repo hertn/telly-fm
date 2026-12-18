@@ -14,10 +14,10 @@ struct HTTPResponse {
 final class Server {
     private(set) var port: UInt16 = 0
     private var listener: NWListener?
-    private let handler: (String, String) -> HTTPResponse   // (path, host header) -> response; may block
+    private let handler: (String, String, String) -> HTTPResponse   // (path, host header, client IP) -> response; may block
     var onReady: () -> Void = {}
 
-    init(handler: @escaping (String, String) -> HTTPResponse) { self.handler = handler }
+    init(handler: @escaping (String, String, String) -> HTTPResponse) { self.handler = handler }
 
     func stop() { listener?.stateUpdateHandler = nil; listener?.cancel(); listener = nil; port = 0 }
 
@@ -69,7 +69,9 @@ final class Server {
             return send(c, HTTPResponse(status: "405 Method Not Allowed", body: Data(), type: "text/plain"), head: false)
         }
         let path = String(req[1].split(separator: "?", maxSplits: 1).first ?? "/")
-        send(c, handler(path, host), head: req[0] == "HEAD")
+        var client = "?"
+        if case .hostPort(let h, _) = c.endpoint { client = "\(h)" }
+        send(c, handler(path, host, client), head: req[0] == "HEAD")
     }
 
     private func send(_ c: NWConnection, _ r: HTTPResponse, head: Bool) {

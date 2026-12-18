@@ -84,7 +84,7 @@ final class Radio {
 
     // MARK: HTTP
 
-    func handle(_ path: String, host: String) -> HTTPResponse {
+    func handle(_ path: String, host: String, client: String = "?") -> HTTPResponse {
         if path == "/" || path == "/playlist.m3u" {
             var out = ["#EXTM3U url-tvg=\"http://\(host)/epg.xml\""]
             for (n, c) in channelList.enumerated() {
@@ -117,7 +117,7 @@ final class Radio {
                 return HTTPResponse(body: p.data(using: .utf8)!, type: "application/vnd.apple.mpegurl")
             }
             if parts[2] == "init.mp4", let d = s.initData() { return HTTPResponse(body: d, type: "video/mp4", cache: "max-age=3600") }
-            if parts[2].hasSuffix(".m4s"), let n = Int(parts[2].dropLast(4)), let d = s.segment(n) {
+            if parts[2].hasSuffix(".m4s"), let n = Int(parts[2].dropLast(4)), let d = s.segment(n, client: client) {
                 return HTTPResponse(body: d, type: "video/iso.segment", cache: "max-age=60")
             }
             return HTTPResponse(status: "404 Not Found", body: Data("gone\n".utf8), type: "text/plain")

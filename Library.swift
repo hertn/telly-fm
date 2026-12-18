@@ -41,6 +41,22 @@ func radioOrder(_ tracks: [Track], seed: String, now: Date = Date()) -> [Track] 
     return spread(out, seed: day)
 }
 
+/// The names one song goes by, so covers count as one song: "Sleep in Heavenly Peace (Silent Night)" is also
+/// "Silent Night", and "Silent Night, Holy Night" too. Brackets about the recording (live, remastered, mix) are not names.
+func songNames(_ title: String) -> [String] {
+    let t = title.lowercased()
+    var names: Set<String> = [t]
+    let main = t.components(separatedBy: CharacterSet(charactersIn: "([")).first!.components(separatedBy: " - ").first!
+    names.insert(main)
+    names.insert(main.components(separatedBy: ",").first!)
+    let notName = ["live", "remaster", "version", "mix", "edit", "feat", "instrumental", "mono", "stereo", "from ", "demo", "acoustic", "bonus", "single"]
+    for part in t.components(separatedBy: CharacterSet(charactersIn: "([")).dropFirst() {
+        let inner = part.components(separatedBy: CharacterSet(charactersIn: ")]")).first!
+        if !notName.contains(where: inner.contains) { names.insert(inner) }
+    }
+    return Set(names.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }).sorted()  // sorted: Set order changes per run, the shuffle must not
+}
+
 /// Smart shuffle: keeps songs by one artist, from one album, or with the same title (covers) apart. Each artist's
 /// songs get evenly spaced slots over the loop (57 Handel songs in 614 = one in ~11) with a random start and a bit of
 /// jitter, its albums taking turns; then, at every step, the song that breaks the artist/album/title gaps least is
@@ -68,7 +84,8 @@ func spread(_ list: [Track], seed: String, window: Int = 12) -> [Track] {
     var byArtist: [String: [Int]] = [:]
     for i in list.indices { byArtist[artist[i], default: []].append(i) }
     var pos: [Int: Double] = [:]
-    for g in byArtist.values {  // albums of one artist take turns, then the artist's songs spread over the loop
+    for key in byArtist.keys.sorted() {  // sorted: dictionary order changes per run, the shuffle must not. Albums of one artist take turns, then the artist's songs spread over the loop
+        let g = byArtist[key]!
         let inner = slots(g, group: { album[$0] }), ordered = g.sorted { inner[$0]! < inner[$1]! }
         for (k, i) in ordered.enumerated() { pos[i] = Double(k) }
     }
@@ -76,8 +93,8 @@ func spread(_ list: [Track], seed: String, window: Int = 12) -> [Track] {
     let first = list.indices.sorted { spot[$0]! < spot[$1]! }
 
     let keys = list.indices.map { i -> [String] in
-        [artist[i].isEmpty ? "" : "artist " + artist[i], album[i].isEmpty ? "" : "album " + album[i] + " " + artist[i],
-         "title " + norm(list[i].title)].filter { !$0.isEmpty && $0 != "title " }
+        [artist[i].isEmpty ? "" : "artist " + artist[i], album[i].isEmpty ? "" : "album " + album[i] + " " + artist[i]]
+            .filter { !$0.isEmpty } + songNames(list[i].title).map { "title " + norm($0) }.filter { $0 != "title " }
     }
     var count: [String: Int] = [:]
     for k in keys { for x in k { count[x, default: 0] += 1 } }

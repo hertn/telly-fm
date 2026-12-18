@@ -9,10 +9,13 @@ import UniformTypeIdentifiers
 let sampleRate = 48000
 let chunk = sampleRate / fps          // audio frames per video frame (40 ms)
 let segmentSeconds = 1.0              // short: a TV can start after 2 s of video
-// 3 min listed: a TV that loses time (Wi-Fi hiccups, a slow wake) fell out of the old 48 s window and failed with a
-// 404 or BehindLiveWindow every ~10 min (2026-12-12); ~0.5 MB a segment at 4 Mbit/s = ~100 MB per running channel
-let windowSegments = 180
+// 30 s listed: a TV that loses time (stalls) and falls further behind than this + its buffer gets BehindLiveWindow,
+// and LiteTV then jumps back to live. The 180 s window (2026-12-12) let a TV sit a whole song behind, so Skip cut
+// a song it hadn't reached yet (2026-12-16). The 404s of the old 48 s window came from dropping segments a player
+// still had listed: keepAfterListed covers that.
+let windowSegments = 30
 let keepAfterListed = 30              // still served this long after leaving the playlist, for a player on an older copy
+let lagLogAt = 10                     // log a TV fetching segments more than this many seconds behind the newest
 // Small on purpose: what the TV has buffered is what Skip Song can't take back. 2026-12-14: was 16 s lead + TV
 // 24 s behind the newest segment, so a skip took ~24 s.
 let aheadSeconds = 3.0                // encoded ahead of real time; also the head start a new listener gets
@@ -73,6 +76,8 @@ final class Stream: NSObject, AVAssetWriterDelegate {
     private static let numberLock = NSLock()
     private var playing: Track?
     private var skipAsked = false
+    /// per client IP: how many segments behind the newest its last fetch was, when, and when it was last logged
+    private var lags: [String: (lag: Int, at: Date, logged: Date)] = [:]
     /// seconds each channel was moved ahead by Skip Song, so a restarted stream stays past the skipped songs
     /// (kept across restarts and updates, or a restart would bring the skipped song back)
     private static var shift = UserDefaults.standard.dictionary(forKey: "skipShift") as? [String: Double] ?? [:]
@@ -131,7 +136,20 @@ final class Stream: NSObject, AVAssetWriterDelegate {
         return mediaPlaylist(segments.suffix(windowSegments).map { ($0.n, $0.seconds) })
     }
     func initData() -> Data? { lock.lock(); defer { lock.unlock() }; return initSegment }
-    func segment(_ n: Int) -> Data? { lock.lock(); defer { lock.unlock() }; return segments.first { $0.n == n }?.data }
+    func segment(_ n: Int, client: String = "?") -> Data? {
+        lock.lock(); defer { lock.unlock() }
+        let lag = (segments.last?.n ?? n) - n, now = Date()  // 1 s segments: segments behind = seconds behind
+        var logged = lags[client]?.logged ?? .distantPast
+        if lag > lagLogAt && now.timeIntervalSince(logged) > 60 { logged = now; log("\(channel.name): \(client) fetching \(lag) s behind the newest segment") }
+        lags[client] = (lag, now, logged)
+        return segments.first { $0.n == n }?.data
+    }
+    /// the most any TV watching now (fetched in the last 8 s) is behind the newest segment, in seconds. It hears
+    /// at least this + its buffer behind, so a song shorter than that into it isn't on that TV yet.
+    private var tvLag: Int {
+        lock.lock(); defer { lock.unlock() }
+        return lags.values.filter { Date().timeIntervalSince($0.at) < 8 }.map(\.lag).max() ?? 0
+    }
 
     /// waits up to `timeout` s for the stream to have its first segments
     func ready(timeout: Double = 25) -> String? {
@@ -224,9 +242,11 @@ final class Stream: NSObject, AVAssetWriterDelegate {
         while !idle, autoreleasepool(invoking: { () -> Bool in
             let d0 = Date()
             lock.lock(); let skipNow = skipAsked; skipAsked = false; lock.unlock()
-            // the TV hears our audio `tvDelay` s after we encode it: in a song's first seconds it is still on the
-            // one before, which ends by itself, so the skip is dropped then instead of skipping two
-            if skipNow && songPos > tvDelay {
+            // the TV hears our audio `tvDelay` s (more if it lags) after we encode it: in a song's first seconds it is
+            // still on the one before, which ends by itself, so the skip is dropped then instead of skipping two
+            let lagNow = skipNow ? tvLag : 0
+            if skipNow && songPos <= tvDelay + Double(lagNow) && lagNow > 0 { log("\(channel.name): skip dropped, a TV is \(lagNow) s behind, still on the song before") }
+            if skipNow && songPos > tvDelay + Double(lagNow) {
                 Stream.numberLock.lock(); Stream.shift[slug, default: 0] += tracks[i].seconds - songPos
                 UserDefaults.standard.set(Stream.shift, forKey: "skipShift"); Stream.numberLock.unlock()
                 log("\(channel.name): skipped \(tracks[i].title)")
