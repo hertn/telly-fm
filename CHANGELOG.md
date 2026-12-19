@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2 (2026-12-19)
+
+- **Skip Song.** The menu has a Skip Song item for each channel someone is watching. The TV moves to the next song within a few seconds, with no drop, and the skip lasts through restarts.
+- **Smarter shuffle.** Each channel reshuffles once a day. Songs added in the last five days come up more often. Songs by one artist, from one album, or covers of one song are spread apart, so the same singer or the same carol no longer comes round back to back.
+- **TV stays in step.** A TV that fell behind could stay a song or more late without anyone noticing. The stream now keeps a shorter window and smaller buffer, so the TV stays close to live and Skip never cuts a song you haven't heard yet.
+
 ## 1.1.1 (2026-12-08)
 
 - **No more lag after an hour.** The stream told the TV each second of audio was slightly longer than it really was. Over an hour or more the TV fell out of step and kept stalling until you changed channel. Long listening now stays smooth.

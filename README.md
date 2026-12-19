@@ -48,6 +48,7 @@ Telly FM sits in your Mac's menu bar and turns every playlist in the Music app i
 
 - **Every playlist is a channel.** Smart playlists too. Playlists in a Music folder show up as one category on the TV.
 - **Live, like radio.** A channel only runs while someone watches. It starts within a few seconds, from the spot the clock says it is at, so everyone in the house hears the same song.
+- **Shuffles like a good DJ.** Each channel reshuffles once a day, new songs come up more often, and one artist, one album or covers of one song are kept apart. Skip a song from the menu.
 - **Gapless.** Songs follow each other with no pause, at an even volume (Music's Sound Check levels).
 - **Four looks.** Cover Stack, Centered, Side by Side, or your own video, set for all channels or channel by channel. Turn the channel name, progress bar, up next and the cover-coloured background on or off, and show or hide the channel name per channel.
 - **See it before the TV does.** Settings shows a sketch of the TV screen that follows every change.
