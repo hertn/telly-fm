@@ -55,7 +55,7 @@ Telly FM sits in your Mac's menu bar and turns every playlist in the Music app i
 - **Your channels, your list.** Drag channels into the order you like or sort them by name or size (the TV numbers them that way), hide playlists you don't want on the TV, even out song volumes, pick the sound quality (320, 256 or 192 kbps), and choose whether the Mac stays awake while someone watches.
 - **Logos and a TV guide.** Each channel gets a logo like a real channel's (an icon picked from the playlist name, in a warm colour, over the name) and fills the TV guide, so it looks at home next to regular channels. Search all 1,500 Phosphor icons, change the colour, or use your own PNG (or SVG on macOS 13 and later) in **Settings › Channels**.
 - **Follows your library.** Change a playlist in Music and the channel picks it up within the hour (or click **Reload Playlists**).
-- **Keeps itself current.** Telly FM checks GitHub for a new version once a day and offers to download it. Turn that off, or check by hand, in **Settings › General**.
+- **Keeps itself current.** Telly FM checks GitHub for a new version once a day. One click downloads and installs the update, then Telly FM restarts by itself. Turn that off, or check by hand, in **Settings › General**.
 - **Your Mac stays put.** It stays awake while someone listens and may sleep again when nobody does. A TV tuning in wakes a sleeping Mac.
 
 ## Install

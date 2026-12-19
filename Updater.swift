@@ -1,11 +1,15 @@
-// Check for Updates (adapted from LiteTV for Mac): asks GitHub for the newest release; when it is newer, offers to
-// download its DMG into Downloads and opens it, so the person drags Telly FM onto Applications and chooses Replace
-// (no self-replacing while running). Checks by itself at launch and once a day, since the app runs for weeks.
+// Check for Updates (same as Telly FM's): asks GitHub for the newest release of hertn/telly-fm. When it's newer, Telly FM
+// shows the release notes, downloads the disk image, copies the app out, checks it is really Telly FM, swaps itself and restarts.
+// Checks by itself at launch and once a day, since the app runs for weeks.
 import AppKit
+import SwiftUI
 
 final class Updater: NSObject {
-    static let api = URL(string: "https://api.github.com/repos/hertn/telly-fm/releases/latest")!
+    static let repo = "hertn/telly-fm"
+    static let api = URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!
     let mine = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+    var allowed: () -> Bool = { Prefs.shared.settings.checkUpdates }   // the "check automatically" setting
+    var beforeQuit: () -> Void = {}
 
     static func newer(_ a: String, than b: String) -> Bool {
         let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }
@@ -18,27 +22,33 @@ final class Updater: NSObject {
 
     func start() {
         Timer.scheduledTimer(withTimeInterval: 24 * 3600, repeats: true) { [weak self] _ in self?.run(quiet: true) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 10) { self.run(quiet: true) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { self.run(quiet: true) }
     }
 
     @objc func check(_ sender: Any?) { run(quiet: false) }
 
-    /// quiet = automatic: says nothing unless there's a newer version, and offers each version only once
+    /// quiet = automatic: says nothing unless there's a newer version the person hasn't skipped or put off
     func run(quiet: Bool) {
-        if quiet && !Prefs.shared.settings.checkUpdates { return }
+        if quiet && !allowed() { return }
         URLSession.shared.dataTask(with: Updater.api) { d, _, _ in
             let j = d.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
             let tag = (j?["tag_name"] as? String ?? "").trimmingCharacters(in: CharacterSet(charactersIn: "v"))
-            let dmg = (j?["assets"] as? [[String: Any]])?.compactMap { $0["browser_download_url"] as? String }
-                .compactMap(URL.init(string:))
-                .first { $0.host == "github.com" && $0.path.hasPrefix("/hertn/telly-fm/") && $0.pathExtension == "dmg" }
+            let assets = (j?["assets"] as? [[String: Any]]) ?? []
+            let asset = assets.first { a in
+                guard let u = (a["browser_download_url"] as? String).flatMap(URL.init(string:)) else { return false }
+                return u.scheme == "https" && u.host == "github.com" && u.path.hasPrefix("/\(Updater.repo)/") && u.pathExtension == "dmg"
+            }
+            let dmg = (asset?["browser_download_url"] as? String).flatMap(URL.init(string:))
+            let notes = (j?["body"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             DispatchQueue.main.async {
-                let offered = UserDefaults.standard.string(forKey: "updateOffered")
+                let d = UserDefaults.standard
                 if let dmg = dmg, !tag.isEmpty, Updater.newer(tag, than: self.mine) {
-                    if !quiet || offered != tag { UserDefaults.standard.set(tag, forKey: "updateOffered"); self.offer(tag, dmg) }
+                    let skipped = d.string(forKey: "updateSkipped") == tag
+                    let later = (d.object(forKey: "updateLater") as? Date).map { $0 > Date() } ?? false
+                    if !quiet || (!skipped && !later) { self.show(Update(version: tag, dmg: dmg, notes: notes)) }
                 } else if !quiet {
                     j?["tag_name"] == nil ? self.say("Couldn't check for updates", "Check your internet connection and try again.")
-                                          : self.say("Telly FM is up to date", "You have version \(self.mine), the newest.")
+                                          : self.say("You're up to date!", "Telly FM \(self.mine) is the newest version.")
                 }
             }
         }.resume()
@@ -49,23 +59,232 @@ final class Updater: NSObject {
         let a = NSAlert(); a.messageText = title; a.informativeText = text; a.runModal()
     }
 
-    func offer(_ tag: String, _ dmg: URL) {
+    // MARK: the update window (the usual Mac layout: offer with release notes, then a progress window)
+
+    private var window: NSWindow?
+    private var task: URLSessionDownloadTask?
+    private var progressWatch: NSKeyValueObservation?
+    let state = UpdateState()
+
+    func show(_ u: Update) {
+        // already downloading or installing: bring that window forward instead of starting over
+        if window?.isVisible == true, [UpdateState.Phase.downloading, .preparing, .ready, .installing].contains(state.phase) {
+            NSApp.activate(ignoringOtherApps: true); window?.makeKeyAndOrderFront(nil); return
+        }
+        state.update = u; state.phase = .offer
+        let w = window ?? NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        w.title = "Software Update"
+        w.isReleasedWhenClosed = false
+        w.contentViewController = NSHostingController(rootView: UpdateView(state: state, updater: self))
+        window = w
+        w.center()
         NSApp.activate(ignoringOtherApps: true)
-        let a = NSAlert()
-        a.messageText = "Telly FM \(tag) is available"
-        a.informativeText = "You have version \(mine). After the download, quit Telly FM, drag it onto Applications and choose Replace."
-        a.addButton(withTitle: "Download"); a.addButton(withTitle: "Later")
-        guard a.runModal() == .alertFirstButtonReturn else { return }
-        URLSession.shared.downloadTask(with: dmg) { tmp, resp, _ in
-            let ok = tmp != nil && (resp as? HTTPURLResponse)?.statusCode == 200
-            let dest = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0].appendingPathComponent(dmg.lastPathComponent)
-            if ok { try? FileManager.default.removeItem(at: dest) }
-            let saved = ok && (try? FileManager.default.moveItem(at: tmp!, to: dest)) != nil
-            DispatchQueue.main.async {
-                if saved { NSWorkspace.shared.open(dest) }
-                else { self.say("The download didn't finish", "Try again later, or get it from github.com/hertn/telly-fm.") }
+        w.makeKeyAndOrderFront(nil)
+    }
+
+    func skip() { UserDefaults.standard.set(state.update?.version, forKey: "updateSkipped"); close() }
+    func later() { UserDefaults.standard.set(Date().addingTimeInterval(24 * 3600), forKey: "updateLater"); close() }
+    func close() { task?.cancel(); task = nil; window?.close() }
+
+    func download() {
+        guard let u = state.update else { return }
+        state.phase = .downloading
+        state.done = 0; state.total = 0
+        let t = URLSession.shared.downloadTask(with: u.dmg) { tmp, resp, _ in
+            // the temp file is deleted when this returns: keep it
+            var kept: URL?
+            if let tmp = tmp, (resp as? HTTPURLResponse)?.statusCode == 200 {
+                let dest = FileManager.default.temporaryDirectory.appendingPathComponent("TellyFM-\(u.version)-\(UUID().uuidString).dmg")
+                if (try? FileManager.default.moveItem(at: tmp, to: dest)) != nil { kept = dest }
             }
-        }.resume()
+            DispatchQueue.main.async {
+                guard self.state.phase == .downloading else { return }   // cancelled
+                guard let dmg = kept else { self.state.phase = .failed("The download didn't finish. Check your internet connection and try again."); return }
+                self.state.phase = .preparing
+                DispatchQueue.global().async {
+                    let r = self.prepare(dmg, u.version)
+                    DispatchQueue.main.async {
+                        switch r {
+                        case .success(let staged): self.state.staged = staged; self.state.phase = .ready
+                        case .failure(let e): self.state.phase = .failed(e.message)
+                        }
+                    }
+                }
+            }
+        }
+        progressWatch = t.progress.observe(\.fractionCompleted) { [weak self] p, _ in
+            DispatchQueue.main.async { self?.state.done = p.completedUnitCount; self?.state.total = p.totalUnitCount }
+        }
+        task = t
+        t.resume()
+    }
+
+    func installAndRelaunch() {
+        guard let staged = state.staged else { return }
+        state.phase = .installing
+        if let problem = swap(staged) { state.phase = .failed(problem) }
+    }
+
+    struct Problem: Error { let message: String }
+
+    /// Unpacks and checks the download: it must be Telly FM, the version GitHub named, signed and intact.
+    func prepare(_ dmg: URL, _ tag: String) -> Result<(app: URL, work: URL), Problem> {
+        let fm = FileManager.default
+        let work = fm.temporaryDirectory.appendingPathComponent("TellyFM-update-\(UUID().uuidString)")
+        try? fm.createDirectory(at: work, withIntermediateDirectories: true)
+        // mount quietly (no Finder window), copy the app out, eject
+        let mnt = work.appendingPathComponent("mnt")
+        guard sh("/usr/bin/hdiutil attach -nobrowse -readonly -noautoopen -mountpoint \(q(mnt.path)) \(q(dmg.path))").status == 0 else {
+            return .failure(Problem(message: "The download was damaged."))
+        }
+        let copied = sh("/usr/bin/ditto \(q(mnt.appendingPathComponent("Telly FM.app").path)) \(q(work.appendingPathComponent("Telly FM.app").path))").status == 0
+        _ = sh("/usr/bin/hdiutil detach -quiet \(q(mnt.path)) || /usr/bin/hdiutil detach -force -quiet \(q(mnt.path))")
+        guard copied else { return .failure(Problem(message: "The download was damaged.")) }
+        let new = work.appendingPathComponent("Telly FM.app")
+        let info = NSDictionary(contentsOf: new.appendingPathComponent("Contents/Info.plist"))
+        guard info?["CFBundleIdentifier"] as? String == "com.hertn.tellyfm",
+              info?["CFBundleShortVersionString"] as? String == tag,
+              sh("/usr/bin/codesign --verify --deep --strict -R='identifier \"com.hertn.tellyfm\"' \(q(new.path))").status == 0
+        else { return .failure(Problem(message: "The download isn't a proper copy of Telly FM \(tag).")) }
+        guard fm.isWritableFile(atPath: Bundle.main.bundleURL.deletingLastPathComponent().path) else {
+            return .failure(Problem(message: "Telly FM can't replace itself in \(Bundle.main.bundleURL.deletingLastPathComponent().path)."))
+        }
+        return .success((new, work))
+    }
+
+    /// Hands over to a small script that swaps the apps once this one has quit (putting the old one back if the
+    /// swap fails) and opens the new one. Returns what went wrong, or nil when the restart is under way.
+    func swap(_ staged: (app: URL, work: URL)) -> String? {
+        let app = Bundle.main.bundleURL, old = staged.work.appendingPathComponent("old.app")
+        let script = """
+        while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.2; done
+        mv \(q(app.path)) \(q(old.path)) || { open \(q(app.path)); exit 1; }
+        if mv \(q(staged.app.path)) \(q(app.path)); then rm -rf \(q(staged.work.path)); else mv \(q(old.path)) \(q(app.path)); fi
+        xattr -dr com.apple.quarantine \(q(app.path)) 2>/dev/null
+        open \(q(app.path))
+        """
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", script]
+        guard (try? p.run()) != nil else { return "Telly FM couldn't start the installer." }
+        DispatchQueue.main.async { self.beforeQuit(); NSApp.terminate(nil) }
+        return nil
+    }
+
+}
+
+struct Update { let version: String, dmg: URL, notes: String }
+
+final class UpdateState: ObservableObject {
+    enum Phase: Equatable { case offer, downloading, preparing, ready, installing, failed(String) }
+    @Published var phase = Phase.offer
+    @Published var update: Update?
+    @Published var done: Int64 = 0
+    @Published var total: Int64 = 0
+    var staged: (app: URL, work: URL)?
+}
+
+struct UpdateView: View {
+    @ObservedObject var state: UpdateState
+    let updater: Updater
+
+    var body: some View {
+        Group {
+            if state.phase == .offer { offer } else { progress }
+        }
+        .padding(20)
+    }
+
+    var icon: some View { Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64) }
+
+    var notes: AttributedString {
+        let text = state.update?.notes ?? ""
+        return (try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(text)
+    }
+
+    var offer: some View {
+        HStack(alignment: .top, spacing: 16) {
+            icon
+            VStack(alignment: .leading, spacing: 10) {
+                Text("A new version of Telly FM is available!").font(.headline)
+                Text("Telly FM \(state.update?.version ?? "") is now available. You have \(updater.mine). Would you like to install it now?")
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Release Notes:").font(.subheadline.weight(.semibold)).padding(.top, 4)
+                ScrollView {
+                    Text(state.update?.notes.isEmpty == false ? notes : AttributedString("No notes for this version."))
+                        .frame(maxWidth: .infinity, alignment: .topLeading).padding(10).textSelection(.enabled)
+                }
+                .frame(height: 170)
+                .background(Color(nsColor: .textBackgroundColor))
+                .overlay(Rectangle().strokeBorder(Color.primary.opacity(0.15)))
+                HStack {
+                    Button("Skip This Version") { updater.skip() }
+                    Spacer()
+                    Button("Remind Me Later") { updater.later() }
+                    Button("Install Update") { updater.download() }.keyboardShortcut(.defaultAction)
+                }
+                .padding(.top, 6)
+            }
+        }
+        .frame(width: 520)
+    }
+
+    var progressText: String {
+        let f = ByteCountFormatter()
+        switch state.phase {
+        case .downloading: return state.total > 0 ? "\(f.string(fromByteCount: state.done)) of \(f.string(fromByteCount: state.total))" : "Starting…"
+        case .preparing: return "Checking the update…"
+        case .ready: return "Ready to install. Telly FM will restart."
+        case .installing: return "Installing…"
+        case .failed(let why): return why
+        case .offer: return ""
+        }
+    }
+
+    var progress: some View {
+        HStack(alignment: .top, spacing: 16) {
+            icon
+            VStack(alignment: .leading, spacing: 10) {
+                Text(state.phase == .ready ? "Ready to Install" : state.phase == .installing ? "Installing Update…"
+                     : { if case .failed = state.phase { return "Update Failed" } else { return "Downloading Update…" } }())
+                    .font(.headline)
+                if case .failed = state.phase {
+                    EmptyView()
+                } else if state.phase == .downloading && state.total > 0 {
+                    ProgressView(value: Double(state.done), total: Double(max(state.total, 1)))
+                } else if state.phase == .ready {
+                    ProgressView(value: 1)
+                } else {
+                    ProgressView().progressViewStyle(.linear)
+                }
+                Text(progressText).font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    Spacer()
+                    switch state.phase {
+                    case .ready: Button("Install and Relaunch") { updater.installAndRelaunch() }.keyboardShortcut(.defaultAction)
+                    case .failed: Button("Close") { updater.close() }.keyboardShortcut(.defaultAction)
+                    case .installing: EmptyView()
+                    default: Button("Cancel") { updater.close() }.keyboardShortcut(.cancelAction)
+                    }
+                }
+            }
+        }
+        .frame(width: 380)
     }
 }
 let updater = Updater()
+
+/// runs a shell command, returns its exit status and output
+func sh(_ command: String) -> (status: Int32, out: String) {
+    let p = Process(), pipe = Pipe()
+    p.executableURL = URL(fileURLWithPath: "/bin/sh")
+    p.arguments = ["-c", command]
+    p.standardOutput = pipe; p.standardError = pipe
+    guard (try? p.run()) != nil else { return (-1, "") }
+    let data = pipe.fileHandleForReading.readDataToEndOfFile()
+    p.waitUntilExit()
+    return (p.terminationStatus, String(decoding: data, as: UTF8.self))
+}
+
+/// single-quote for the shell
+func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }

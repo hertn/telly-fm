@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-19)
+
+- **Updates install themselves.** When a new version is out, Telly FM shows what's new, downloads it with a progress bar and offers Install and Relaunch. No more dragging the app into Applications.
+
 ## 1.2 (2026-12-19)
 
 - **Skip Song.** The menu has a Skip Song item for each channel someone is watching. The TV moves to the next song within a few seconds, with no drop, and the skip lasts through restarts.
